@@ -8,7 +8,7 @@
 package com.eargasm.music.playback.preload
 
 import com.eargasm.music.constants.AudioQuality
-import com.eargasm.music.innertube.PlaybackAuthState
+import moe.rukamori.archivetune.innertube.PlaybackAuthState
 
 data class PlaybackPerformanceSettings(
     val lowDataModeEnabled: Boolean,

@@ -7,11 +7,11 @@
 
 package com.eargasm.music.ui.utils
 
-import com.eargasm.music.innertube.models.ArtistItem
-import com.eargasm.music.innertube.models.EpisodeItem
-import com.eargasm.music.innertube.models.PodcastItem
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.models.ArtistItem
+import moe.rukamori.archivetune.innertube.models.EpisodeItem
+import moe.rukamori.archivetune.innertube.models.PodcastItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.YTItem
 
 private const val SQUARE_RATIO = 1f
 private const val LANDSCAPE_RATIO = 16f / 9f

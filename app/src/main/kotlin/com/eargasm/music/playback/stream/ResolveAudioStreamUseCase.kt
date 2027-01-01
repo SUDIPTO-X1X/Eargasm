@@ -28,11 +28,11 @@ import kotlinx.coroutines.guava.future
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import com.eargasm.music.constants.DataSyncIdKey
-import com.eargasm.music.innertube.PlaybackAuthState
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiException
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiFailureKind
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiNetworkConfiguration
+import moe.rukamori.archivetune.innertube.PlaybackAuthState
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiException
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiFailureKind
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiNetworkConfiguration
 import com.eargasm.music.utils.YTPlayerUtils
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.potoken.BotGuardTokenGenerator

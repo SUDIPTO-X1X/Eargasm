@@ -19,7 +19,7 @@ import com.eargasm.music.constants.AudioQualityKey
 import com.eargasm.music.constants.LowDataModeKey
 import com.eargasm.music.constants.PreloadNextSongKey
 import com.eargasm.music.extensions.toEnum
-import com.eargasm.music.innertube.PlaybackAuthState
+import moe.rukamori.archivetune.innertube.PlaybackAuthState
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.toPlaybackAuthState
 import javax.inject.Inject

@@ -31,8 +31,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.withTimeoutOrNull
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiNetworkConfiguration
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiNetworkConfiguration
 import com.eargasm.music.playback.stream.PlaybackHttpClient
 import com.eargasm.music.playback.stream.playbackNetworkConfiguration
 import okhttp3.OkHttpClient

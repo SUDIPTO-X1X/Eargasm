@@ -16,21 +16,21 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import com.eargasm.music.constants.AudioQuality
 import com.eargasm.music.constants.PlayerStreamClient
-import com.eargasm.music.innertube.NewPipeUtils
-import com.eargasm.music.innertube.PlaybackAuthState
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.YouTubeClient
-import com.eargasm.music.innertube.models.YouTubeClient.Companion.ANDROID_MUSIC
-import com.eargasm.music.innertube.models.YouTubeClient.Companion.ANDROID_VR_1_65_10
-import com.eargasm.music.innertube.models.YouTubeClient.Companion.IOS
-import com.eargasm.music.innertube.models.YouTubeClient.Companion.MWEB
-import com.eargasm.music.innertube.models.YouTubeClient.Companion.TVHTML5
-import com.eargasm.music.innertube.models.YouTubeClient.Companion.VISIONOS
-import com.eargasm.music.innertube.models.YouTubeClient.Companion.WEB
-import com.eargasm.music.innertube.models.YouTubeClient.Companion.WEB_CREATOR
-import com.eargasm.music.innertube.models.YouTubeClient.Companion.WEB_PRIMARY
-import com.eargasm.music.innertube.models.YouTubeClient.Companion.WEB_REMIX
-import com.eargasm.music.innertube.models.response.PlayerResponse
+import moe.rukamori.archivetune.innertube.NewPipeUtils
+import moe.rukamori.archivetune.innertube.PlaybackAuthState
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.YouTubeClient
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.ANDROID_MUSIC
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.ANDROID_VR_1_65_10
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.IOS
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.MWEB
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.TVHTML5
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.VISIONOS
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.WEB
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.WEB_CREATOR
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.WEB_PRIMARY
+import moe.rukamori.archivetune.innertube.models.YouTubeClient.Companion.WEB_REMIX
+import moe.rukamori.archivetune.innertube.models.response.PlayerResponse
 import com.eargasm.music.utils.potoken.BotGuardTokenGenerator
 import com.eargasm.music.utils.potoken.PoTokenResult
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
@@ -114,7 +114,7 @@ object YTPlayerUtils {
      * Do not use other clients for this because it can result in inconsistent metadata.
      * For example other clients can have different normalization targets (loudnessDb).
      *
-     * [com.eargasm.music.innertube.models.YouTubeClient.WEB_REMIX] should be preferred here because currently it is the only client which provides:
+     * [moe.rukamori.archivetune.innertube.models.YouTubeClient.WEB_REMIX] should be preferred here because currently it is the only client which provides:
      * - the correct metadata (like loudnessDb)
      * - premium formats
      */

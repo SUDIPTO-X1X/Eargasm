@@ -10,9 +10,9 @@ package com.eargasm.music.browse
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.PODCAST_LIBRARY_BROWSE_ID
-import com.eargasm.music.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.PODCAST_LIBRARY_BROWSE_ID
+import moe.rukamori.archivetune.innertube.models.YTItem
 import javax.inject.Inject
 import javax.inject.Singleton
 

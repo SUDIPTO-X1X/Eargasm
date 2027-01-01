@@ -12,7 +12,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
-import com.eargasm.music.innertube.models.EpisodeItem
+import moe.rukamori.archivetune.innertube.models.EpisodeItem
 import com.eargasm.music.models.MediaMetadata
 import com.eargasm.music.models.toMediaMetadata
 import javax.inject.Inject

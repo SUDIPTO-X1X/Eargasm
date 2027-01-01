@@ -15,8 +15,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.withContext
 import com.eargasm.music.db.MusicDatabase
 import com.eargasm.music.db.entities.PodcastEntity
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.pages.PodcastPage
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.pages.PodcastPage
 import com.eargasm.music.models.MediaMetadata
 import com.eargasm.music.utils.SyncUtils
 import java.time.LocalDateTime

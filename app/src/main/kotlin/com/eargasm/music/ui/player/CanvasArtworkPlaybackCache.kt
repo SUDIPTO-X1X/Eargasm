@@ -30,7 +30,7 @@ import com.eargasm.music.canvas.CanvasSource
 import com.eargasm.music.canvas.CanvasNetworkAccess
 import com.eargasm.music.canvas.models.matchesSongIdentity
 import com.eargasm.music.canvas.models.CanvasArtwork
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.storage.StorageFolderKind
 import com.eargasm.music.storage.StorageLocationRepository
 import com.eargasm.music.utils.StreamClientUtils

@@ -9,8 +9,8 @@ package com.eargasm.music.playback.stream
 
 import android.content.Context
 import android.net.ConnectivityManager
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiNetworkConfiguration
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiNetworkConfiguration
 import okhttp3.Call
 import okhttp3.ConnectionPool
 import okhttp3.Credentials

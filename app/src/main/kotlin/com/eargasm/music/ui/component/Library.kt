@@ -26,8 +26,8 @@ import com.eargasm.music.R
 import com.eargasm.music.db.entities.Album
 import com.eargasm.music.db.entities.Artist
 import com.eargasm.music.db.entities.Playlist
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import com.eargasm.music.ui.menu.AlbumMenu
 import com.eargasm.music.ui.menu.ArtistMenu
 import com.eargasm.music.ui.menu.PlaylistMenu

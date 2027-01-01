@@ -77,7 +77,7 @@ import com.eargasm.music.extensions.filterExplicitAlbums
 import com.eargasm.music.extensions.filterVideo
 import com.eargasm.music.extensions.reversed
 import com.eargasm.music.extensions.toEnum
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.library.LibrarySyncFailure
 import com.eargasm.music.library.LibrarySyncTarget
 import com.eargasm.music.library.LibraryTopMix

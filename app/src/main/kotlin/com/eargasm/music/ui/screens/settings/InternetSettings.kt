@@ -54,7 +54,7 @@ import kotlinx.coroutines.launch
 import com.eargasm.music.LocalPlayerAwareWindowInsets
 import com.eargasm.music.R
 import com.eargasm.music.constants.*
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.ui.component.*
 import com.eargasm.music.ui.utils.backToMain
 import com.eargasm.music.utils.ProxyUtils

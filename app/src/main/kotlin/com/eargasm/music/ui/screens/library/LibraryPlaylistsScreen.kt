@@ -97,8 +97,8 @@ import com.eargasm.music.constants.PureBlackKey
 import com.eargasm.music.db.entities.Playlist
 import com.eargasm.music.extensions.move
 import com.eargasm.music.extensions.toMediaItem
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import com.eargasm.music.playback.queues.ListQueue
 import com.eargasm.music.ui.component.CreatePlaylistDialog
 import com.eargasm.music.ui.component.LocalMenuState

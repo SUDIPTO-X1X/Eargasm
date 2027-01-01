@@ -64,10 +64,10 @@ import com.eargasm.music.db.entities.SongWithStats
 import com.eargasm.music.db.entities.TagEntity
 import com.eargasm.music.extensions.reversed
 import com.eargasm.music.extensions.toSQLiteQuery
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.pages.AlbumPage
-import com.eargasm.music.innertube.pages.ArtistPage
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.pages.AlbumPage
+import moe.rukamori.archivetune.innertube.pages.ArtistPage
 import com.eargasm.music.models.MediaMetadata
 import com.eargasm.music.models.toMediaMetadata
 import com.eargasm.music.ui.utils.YtimgResizePolicy

@@ -63,11 +63,11 @@ import com.eargasm.music.db.entities.Song
 import com.eargasm.music.extensions.metadata
 import com.eargasm.music.extensions.toMediaItem
 import com.eargasm.music.extensions.toggleRepeatMode
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.filterExplicit
-import com.eargasm.music.innertube.models.filterVideo
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.filterExplicit
+import moe.rukamori.archivetune.innertube.models.filterVideo
 import com.eargasm.music.models.PersistQueue
 import com.eargasm.music.playback.MusicService.Companion.PERSISTENT_QUEUE_FILE
 import com.eargasm.music.playback.queues.Queue

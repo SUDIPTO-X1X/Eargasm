@@ -9,10 +9,10 @@ package com.eargasm.music.search
 
 import androidx.compose.runtime.Immutable
 import com.google.common.collect.ImmutableList
-import com.eargasm.music.innertube.models.AlbumItem
-import com.eargasm.music.innertube.models.ArtistItem
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.pages.MoodAndGenres
+import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.ArtistItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.pages.MoodAndGenres
 import com.eargasm.music.repository.SearchDiscoveryRepository
 import javax.inject.Inject
 

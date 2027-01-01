@@ -20,11 +20,11 @@ import com.eargasm.music.constants.HideExplicitKey
 import com.eargasm.music.constants.HideVideoKey
 import com.eargasm.music.db.MusicDatabase
 import com.eargasm.music.extensions.filterBlockedArtists
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.BrowseEndpoint
-import com.eargasm.music.innertube.models.filterExplicit
-import com.eargasm.music.innertube.models.filterVideo
-import com.eargasm.music.innertube.pages.ArtistItemsPageLayout
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.BrowseEndpoint
+import moe.rukamori.archivetune.innertube.models.filterExplicit
+import moe.rukamori.archivetune.innertube.models.filterVideo
+import moe.rukamori.archivetune.innertube.pages.ArtistItemsPageLayout
 import com.eargasm.music.models.ItemsPage
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get

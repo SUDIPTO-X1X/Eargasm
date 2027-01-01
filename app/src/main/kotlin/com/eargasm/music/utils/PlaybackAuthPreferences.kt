@@ -23,8 +23,8 @@ import com.eargasm.music.constants.PoTokenKey
 import com.eargasm.music.constants.PoTokenPlayerKey
 import com.eargasm.music.constants.PoTokenSourceUrlKey
 import com.eargasm.music.constants.VisitorDataKey
-import com.eargasm.music.innertube.PlaybackAuthState
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.PlaybackAuthState
+import moe.rukamori.archivetune.innertube.YouTube
 
 fun Preferences.toPlaybackAuthState(): PlaybackAuthState {
     val legacyPoToken =

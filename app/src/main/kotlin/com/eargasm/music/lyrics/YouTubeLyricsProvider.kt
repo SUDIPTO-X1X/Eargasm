@@ -8,8 +8,8 @@
 package com.eargasm.music.lyrics
 
 import android.content.Context
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 
 object YouTubeLyricsProvider : LyricsProvider {
     override val name = "YouTube Music"

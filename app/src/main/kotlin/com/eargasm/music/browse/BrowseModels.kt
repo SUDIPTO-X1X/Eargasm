@@ -10,8 +10,8 @@ package com.eargasm.music.browse
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import com.google.common.collect.ImmutableList
-import com.eargasm.music.innertube.models.EpisodeItem
-import com.eargasm.music.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.models.EpisodeItem
+import moe.rukamori.archivetune.innertube.models.YTItem
 
 sealed interface BrowseScreenState {
     data object Loading : BrowseScreenState

@@ -51,11 +51,11 @@ import com.eargasm.music.db.entities.PlaylistSong
 import com.eargasm.music.extensions.filterBlockedArtists
 import com.eargasm.music.extensions.reversed
 import com.eargasm.music.extensions.toEnum
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.YTItem
-import com.eargasm.music.innertube.models.filterExplicit
-import com.eargasm.music.innertube.models.filterVideo
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.models.filterExplicit
+import moe.rukamori.archivetune.innertube.models.filterVideo
 import com.eargasm.music.models.PlaylistSuggestion
 import com.eargasm.music.models.PlaylistSuggestionPage
 import com.eargasm.music.models.PlaylistSuggestionQuery
@@ -502,7 +502,7 @@ class LocalPlaylistViewModel
         }
 
         suspend fun addSongToPlaylist(
-            song: com.eargasm.music.innertube.models.SongItem,
+            song: moe.rukamori.archivetune.innertube.models.SongItem,
             browseId: String?,
         ): Boolean {
             return try {

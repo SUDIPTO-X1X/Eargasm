@@ -112,15 +112,15 @@ import com.eargasm.music.db.entities.Playlist
 import com.eargasm.music.db.entities.Song
 import com.eargasm.music.extensions.toMediaItem
 import com.eargasm.music.extensions.togglePlayPause
-import com.eargasm.music.innertube.models.AlbumItem
-import com.eargasm.music.innertube.models.ArtistItem
-import com.eargasm.music.innertube.models.EpisodeItem
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.models.PodcastItem
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.WatchEndpoint
-import com.eargasm.music.innertube.models.YTItem
-import com.eargasm.music.innertube.pages.HomePage
+import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.ArtistItem
+import moe.rukamori.archivetune.innertube.models.EpisodeItem
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.PodcastItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.pages.HomePage
 import com.eargasm.music.models.MediaMetadata
 import com.eargasm.music.models.SimilarRecommendation
 import com.eargasm.music.models.toMediaMetadata
@@ -809,7 +809,7 @@ fun SpeedDialSection(
                                     title = localItem.title,
                                     artists =
                                         localItem.artists.map {
-                                            com.eargasm.music.innertube.models
+                                            moe.rukamori.archivetune.innertube.models
                                                 .Artist(name = it.name, id = it.id)
                                         },
                                     thumbnail = localItem.song.thumbnailUrl.orEmpty(),
@@ -824,7 +824,7 @@ fun SpeedDialSection(
                                     title = localItem.title,
                                     artists =
                                         localItem.artists.map {
-                                            com.eargasm.music.innertube.models
+                                            moe.rukamori.archivetune.innertube.models
                                                 .Artist(name = it.name, id = it.id)
                                         },
                                     year = localItem.album.year,
@@ -2030,7 +2030,7 @@ private fun HomePage.Section.FeaturedCard.toPlaylistItem(): PlaylistItem {
     return PlaylistItem(
         id = id,
         title = title,
-        author = subtitle?.let { com.eargasm.music.innertube.models.Artist(name = it, id = null) },
+        author = subtitle?.let { moe.rukamori.archivetune.innertube.models.Artist(name = it, id = null) },
         songCountText = null,
         thumbnail = thumbnail,
         playEndpoint = playEndpoint,

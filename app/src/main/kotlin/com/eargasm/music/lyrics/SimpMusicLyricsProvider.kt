@@ -9,7 +9,7 @@ package com.eargasm.music.lyrics
 
 import android.content.Context
 import com.eargasm.music.constants.EnableSimpMusicLyricsKey
-import com.eargasm.music.simpmusic.SimpMusicLyrics
+import moe.rukamori.archivetune.simpmusic.SimpMusicLyrics
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
 

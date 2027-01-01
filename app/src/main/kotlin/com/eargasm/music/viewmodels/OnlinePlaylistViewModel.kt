@@ -30,11 +30,11 @@ import kotlinx.coroutines.sync.withPermit
 import com.eargasm.music.constants.HideVideoKey
 import com.eargasm.music.db.MusicDatabase
 import com.eargasm.music.extensions.filterBlockedArtists
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.distinctByPlaylistEntry
-import com.eargasm.music.innertube.models.filterVideo
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.distinctByPlaylistEntry
+import moe.rukamori.archivetune.innertube.models.filterVideo
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
 import com.eargasm.music.utils.reportException

@@ -54,7 +54,7 @@ import com.eargasm.music.db.entities.FormatEntity
 import com.eargasm.music.di.DownloadCache
 import com.eargasm.music.di.PlayerCache
 import com.eargasm.music.downloads.DownloadedArtworkRepository
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.models.toMediaMetadata
 import com.eargasm.music.playback.stream.AudioStreamRequest
 import com.eargasm.music.playback.stream.PlaybackHttpClient

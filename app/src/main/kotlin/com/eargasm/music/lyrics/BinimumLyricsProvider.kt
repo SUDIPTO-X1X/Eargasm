@@ -10,7 +10,7 @@ package com.eargasm.music.lyrics
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.eargasm.music.binimum.BinimumLyrics
+import moe.rukamori.archivetune.binimum.BinimumLyrics
 import com.eargasm.music.constants.EnableBinimumLyricsKey
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get

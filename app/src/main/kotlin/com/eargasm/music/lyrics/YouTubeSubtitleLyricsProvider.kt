@@ -8,7 +8,7 @@
 package com.eargasm.music.lyrics
 
 import android.content.Context
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.utils.YTPlayerUtils
 
 object YouTubeSubtitleLyricsProvider : LyricsProvider {

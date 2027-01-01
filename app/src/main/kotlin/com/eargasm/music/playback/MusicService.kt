@@ -238,10 +238,10 @@ import com.eargasm.music.extensions.toEnum
 import com.eargasm.music.extensions.toMediaItem
 import com.eargasm.music.extensions.toPersistQueue
 import com.eargasm.music.extensions.toQueue
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.WatchEndpoint
-import com.eargasm.music.innertube.models.response.PlayerResponse
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.models.response.PlayerResponse
 import com.eargasm.music.lastfm.LastFM
 import com.eargasm.music.lyrics.LyricsHelper
 import com.eargasm.music.models.MediaMetadata
@@ -260,8 +260,8 @@ import com.eargasm.music.modules.resolvesAudio
 import com.eargasm.music.models.PersistPlayerState
 import com.eargasm.music.models.PersistQueue
 import com.eargasm.music.models.toMediaMetadata
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiException
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiFailureKind
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiException
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiFailureKind
 import com.eargasm.music.playback.bitperfect.BitPerfectAudioSink
 import com.eargasm.music.playback.notification.MediaNotificationAction
 import com.eargasm.music.playback.notification.MediaNotificationConfiguration

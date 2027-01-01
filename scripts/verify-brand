@@ -84,15 +84,45 @@ def rel(path: Path) -> str:
 
 
 # ---------------------------------------------------------------------------
-# 1. No legacy package references anywhere outside the codemod script itself.
+# 1. No legacy package references anywhere outside the codemod script itself,
+#    except imports/qualified names that resolve to untouched submodule code.
 # ---------------------------------------------------------------------------
+SUBMODULE_PACKAGE_ROOTS = (
+    "betterlyrics",
+    "binimum",
+    "innertube",
+    "kugou",
+    "lrclib",
+    "lrcred",
+    "megalobiz",
+    "morideobfuscator",
+    "paxsenix",
+    "simpmusic",
+    "unison",
+    "youlyplus",
+)
 legacy_pkg = re.compile(r"moe[./_](?:rukamori|koiverse)")
+submodule_pkg = re.compile(
+    r"moe\.rukamori\.archivetune\.(?:" + "|".join(SUBMODULE_PACKAGE_ROOTS) + r")\b"
+)
+renamed_submodule_pkg = re.compile(
+    r"com\.eargasm\.music\.(?:" + "|".join(SUBMODULE_PACKAGE_ROOTS) + r")\b"
+)
+submodule_refs = 0
 for path in walk_files(TEXT_SUFFIXES):
     text = path.read_text(encoding="utf-8", errors="surrogateescape")
     for lineno, line in enumerate(text.splitlines(), 1):
-        if legacy_pkg.search(line):
+        if renamed_submodule_pkg.search(line):
+            errors.append(
+                f"submodule package was renamed (keep moe.rukamori.archivetune.*): "
+                f"{rel(path)}:{lineno}: {line.strip()[:160]}"
+            )
+            break
+        submodule_refs += len(submodule_pkg.findall(line))
+        if legacy_pkg.search(submodule_pkg.sub("", line)):
             errors.append(f"legacy package reference: {rel(path)}:{lineno}: {line.strip()[:160]}")
             break
+check(submodule_refs >= 400, f"expected >=400 references to upstream submodule packages, found {submodule_refs}")
 
 # ---------------------------------------------------------------------------
 # 2. Package declarations match source directory layout.
@@ -330,6 +360,7 @@ for path in walk_files({".kt"}):
 allowed_remnant_tokens = (
     "ArchiveTune (2026)",
     "Rukamori",  # header copyright / attribution lines
+    "moe.rukamori.archivetune.",  # untouched upstream submodule package imports
     "X-ArchiveTune-Attestation",
     "ARCHIVETUNE-MODULE-ATTESTATION-V1",
     "ARCHIVETUNE-MODULE-REQUEST-V1",

@@ -56,7 +56,7 @@ import com.eargasm.music.constants.ExternalDownloaderPackageKey
 import com.eargasm.music.constants.ListItemHeight
 import com.eargasm.music.constants.SpeedDialSongIdsKey
 import com.eargasm.music.extensions.toMediaItem
-import com.eargasm.music.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.SongItem
 import com.eargasm.music.models.MediaMetadata
 import com.eargasm.music.models.toMediaMetadata
 import com.eargasm.music.playback.ExoDownloadService

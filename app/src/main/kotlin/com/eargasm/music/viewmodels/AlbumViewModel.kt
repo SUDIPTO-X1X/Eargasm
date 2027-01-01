@@ -29,8 +29,8 @@ import com.eargasm.music.constants.HideVideoKey
 import com.eargasm.music.db.MusicDatabase
 import com.eargasm.music.extensions.filterBlockedArtists
 import com.eargasm.music.extensions.filterVideo
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.AlbumItem
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.reportException
 import javax.inject.Inject

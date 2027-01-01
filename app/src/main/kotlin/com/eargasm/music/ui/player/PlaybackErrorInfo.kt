@@ -9,8 +9,8 @@ package com.eargasm.music.ui.player
 
 import androidx.media3.common.PlaybackException
 import androidx.media3.datasource.HttpDataSource
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiException
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiFailureKind
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiException
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiFailureKind
 import com.eargasm.music.utils.YTPlayerUtils
 import com.eargasm.music.utils.potoken.BrokenWebViewException
 import com.eargasm.music.utils.potoken.PoTokenException

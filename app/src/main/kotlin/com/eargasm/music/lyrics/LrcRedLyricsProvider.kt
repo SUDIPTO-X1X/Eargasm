@@ -11,7 +11,7 @@ import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.eargasm.music.constants.EnableLrcRedLyricsKey
-import com.eargasm.music.lrcred.LrcRed
+import moe.rukamori.archivetune.lrcred.LrcRed
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
 import java.io.IOException

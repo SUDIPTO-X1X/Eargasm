@@ -8,7 +8,7 @@
 package com.eargasm.music.playback.stream
 
 import com.eargasm.music.constants.AudioQuality
-import com.eargasm.music.innertube.PlaybackAuthState
+import moe.rukamori.archivetune.innertube.PlaybackAuthState
 
 enum class StreamPurpose {
     PLAYBACK,

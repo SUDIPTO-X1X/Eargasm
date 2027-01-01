@@ -71,7 +71,7 @@ import com.eargasm.music.home.HomeEvent
 import com.eargasm.music.home.HomeScreenState
 import com.eargasm.music.home.HomeUiState
 import com.eargasm.music.home.hasVisibleContent
-import com.eargasm.music.innertube.pages.HomePage
+import moe.rukamori.archivetune.innertube.pages.HomePage
 import com.eargasm.music.models.MediaMetadata
 import com.eargasm.music.extensions.toMediaItem
 import com.eargasm.music.playback.PlayerConnection

@@ -91,8 +91,8 @@ import com.eargasm.music.LocalDatabase
 import com.eargasm.music.R
 import com.eargasm.music.constants.InnerTubeCookieKey
 import com.eargasm.music.db.entities.Playlist
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.utils.hasYouTubeLoginCookie
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.utils.hasYouTubeLoginCookie
 import com.eargasm.music.ui.component.CreatePlaylistDialog
 import com.eargasm.music.utils.rememberPreference
 import java.time.LocalDateTime

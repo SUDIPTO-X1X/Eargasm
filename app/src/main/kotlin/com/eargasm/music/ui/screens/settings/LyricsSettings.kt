@@ -92,9 +92,9 @@ import com.eargasm.music.constants.LyricsTextSizeKey
 import com.eargasm.music.constants.PaxsenixApiKeyKey
 import com.eargasm.music.constants.PreferredLyricsProvider
 import com.eargasm.music.constants.deserializeLyricsProviderOrder
-import com.eargasm.music.paxsenix.PaxsenixLyrics
-import com.eargasm.music.paxsenix.models.PaxsenixStats
-import com.eargasm.music.paxsenix.models.ProviderStats
+import moe.rukamori.archivetune.paxsenix.PaxsenixLyrics
+import moe.rukamori.archivetune.paxsenix.models.PaxsenixStats
+import moe.rukamori.archivetune.paxsenix.models.ProviderStats
 import com.eargasm.music.ui.component.ActionPromptDialog
 import com.eargasm.music.ui.component.DefaultDialog
 import com.eargasm.music.ui.component.EnumListPreference

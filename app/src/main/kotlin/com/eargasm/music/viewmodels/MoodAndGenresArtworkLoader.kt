@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.eargasm.music.innertube.models.BrowseEndpoint
+import moe.rukamori.archivetune.innertube.models.BrowseEndpoint
 import com.eargasm.music.repository.MoodAndGenresArtworkRepository
 import com.eargasm.music.repository.moodAndGenresArtworkKey
 import com.eargasm.music.utils.reportException

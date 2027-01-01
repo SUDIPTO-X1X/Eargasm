@@ -9,7 +9,7 @@ package com.eargasm.music.lyrics
 
 import android.content.Context
 import com.eargasm.music.constants.EnableLrcLibKey
-import com.eargasm.music.lrclib.LrcLib
+import moe.rukamori.archivetune.lrclib.LrcLib
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
 

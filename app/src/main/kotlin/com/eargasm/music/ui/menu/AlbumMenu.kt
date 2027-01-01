@@ -70,7 +70,7 @@ import com.eargasm.music.constants.SpeedDialSongIdsKey
 import com.eargasm.music.db.entities.Album
 import com.eargasm.music.db.entities.Song
 import com.eargasm.music.extensions.toMediaItem
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.playback.ExoDownloadService
 import com.eargasm.music.playback.queues.ListQueue
 import com.eargasm.music.ui.component.ListDialog

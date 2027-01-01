@@ -13,7 +13,7 @@ import com.eargasm.music.constants.EnableYouLyPlusLyricsKey
 import com.eargasm.music.utils.GlobalLog
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
-import com.eargasm.music.youlyplus.YouLyPlus
+import moe.rukamori.archivetune.youlyplus.YouLyPlus
 
 object YouLyPlusLyricsProvider : LyricsProvider {
     init {

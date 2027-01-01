@@ -9,7 +9,7 @@ package com.eargasm.music.lyrics
 
 import android.content.Context
 import com.eargasm.music.constants.EnableKugouKey
-import com.eargasm.music.kugou.KuGou
+import moe.rukamori.archivetune.kugou.KuGou
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
 

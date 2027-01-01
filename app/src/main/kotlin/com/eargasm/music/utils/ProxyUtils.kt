@@ -7,7 +7,7 @@
 
 package com.eargasm.music.utils
 
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import java.net.InetSocketAddress
 import java.net.Proxy
 

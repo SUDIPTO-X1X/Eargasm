@@ -16,11 +16,11 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.AlbumItem
-import com.eargasm.music.innertube.models.Artist
-import com.eargasm.music.innertube.models.ArtistItem
-import com.eargasm.music.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.Artist
+import moe.rukamori.archivetune.innertube.models.ArtistItem
+import moe.rukamori.archivetune.innertube.models.SongItem
 
 data class LocalMetadataQuery(
     val title: String,

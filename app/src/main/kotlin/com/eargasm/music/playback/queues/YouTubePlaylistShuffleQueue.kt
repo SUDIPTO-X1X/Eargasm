@@ -11,8 +11,8 @@ import androidx.media3.common.MediaItem
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 import com.eargasm.music.extensions.toMediaItem
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.utils.completed
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.utils.completed
 import com.eargasm.music.models.MediaMetadata
 
 internal class YouTubePlaylistShuffleQueue(

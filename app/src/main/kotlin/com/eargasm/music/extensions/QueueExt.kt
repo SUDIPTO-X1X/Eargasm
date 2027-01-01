@@ -7,7 +7,7 @@
 
 package com.eargasm.music.extensions
 
-import com.eargasm.music.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import com.eargasm.music.models.MediaMetadata
 import com.eargasm.music.models.PersistQueue
 import com.eargasm.music.models.QueueData

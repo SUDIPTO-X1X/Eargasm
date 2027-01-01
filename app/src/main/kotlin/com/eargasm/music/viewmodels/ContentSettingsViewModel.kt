@@ -34,8 +34,8 @@ import com.eargasm.music.aicontentfilter.RefreshAiContentFilterUseCase
 import com.eargasm.music.aicontentfilter.UpdateAiContentFilterSettingsUseCase
 import com.eargasm.music.db.MusicDatabase
 import com.eargasm.music.lyrics.LyricsHelper
-import com.eargasm.music.paxsenix.PaxsenixLyrics
-import com.eargasm.music.paxsenix.models.PaxsenixStats
+import moe.rukamori.archivetune.paxsenix.PaxsenixLyrics
+import moe.rukamori.archivetune.paxsenix.models.PaxsenixStats
 import com.eargasm.music.settings.AppLanguageOption
 import com.eargasm.music.settings.AppLanguageSettingsUseCases
 import timber.log.Timber

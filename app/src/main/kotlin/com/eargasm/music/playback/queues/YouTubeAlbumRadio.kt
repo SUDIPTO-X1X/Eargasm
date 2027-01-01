@@ -11,11 +11,11 @@ import androidx.media3.common.MediaItem
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 import com.eargasm.music.extensions.toMediaItem
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import com.eargasm.music.models.MediaMetadata
 import com.eargasm.music.playback.withQueueEntry
-import com.eargasm.music.innertube.pages.QueueChip
+import moe.rukamori.archivetune.innertube.pages.QueueChip
 
 class YouTubeAlbumRadio(
     internal val playlistId: String,

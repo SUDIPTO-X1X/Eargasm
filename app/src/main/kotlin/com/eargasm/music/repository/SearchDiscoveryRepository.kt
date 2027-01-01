@@ -18,13 +18,13 @@ import kotlinx.coroutines.withContext
 import com.eargasm.music.db.MusicDatabase
 import com.eargasm.music.db.entities.Artist
 import com.eargasm.music.db.entities.Song
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.AlbumItem
-import com.eargasm.music.innertube.models.ArtistItem
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.WatchEndpoint
-import com.eargasm.music.innertube.pages.ChartsPage
-import com.eargasm.music.innertube.pages.MoodAndGenres
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.ArtistItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.pages.ChartsPage
+import moe.rukamori.archivetune.innertube.pages.MoodAndGenres
 import javax.inject.Inject
 import javax.inject.Singleton
 

@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 import com.eargasm.music.auth.CompleteYouTubeLoginUseCase
 import com.eargasm.music.auth.MissingYouTubeDataSyncIdException
 import com.eargasm.music.auth.UpdateYouTubeLoginContextUseCase
-import com.eargasm.music.innertube.PlaybackAuthState
+import moe.rukamori.archivetune.innertube.PlaybackAuthState
 import timber.log.Timber
 import javax.inject.Inject
 

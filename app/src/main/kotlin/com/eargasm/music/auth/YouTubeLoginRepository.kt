@@ -30,11 +30,11 @@ import com.eargasm.music.constants.SelectedYtmPlaylistsKey
 import com.eargasm.music.constants.VisitorDataKey
 import com.eargasm.music.constants.WebClientPoTokenEnabledKey
 import com.eargasm.music.constants.YtmSyncKey
-import com.eargasm.music.innertube.PlaybackAuthState
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.AccountInfo
-import com.eargasm.music.innertube.utils.hasYouTubeLoginCookie
-import com.eargasm.music.innertube.utils.hasCompleteYouTubeLoginCookies
+import moe.rukamori.archivetune.innertube.PlaybackAuthState
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.AccountInfo
+import moe.rukamori.archivetune.innertube.utils.hasYouTubeLoginCookie
+import moe.rukamori.archivetune.innertube.utils.hasCompleteYouTubeLoginCookies
 import com.eargasm.music.playback.stream.ResolveAudioStreamUseCase
 import com.eargasm.music.utils.SavedAccount
 import com.eargasm.music.utils.dataStore

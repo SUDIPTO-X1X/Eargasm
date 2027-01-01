@@ -7,7 +7,7 @@
 
 package com.eargasm.music.models
 
-import com.eargasm.music.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.models.YTItem
 
 data class PlaylistSuggestion(
     val items: List<YTItem>,

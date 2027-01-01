@@ -58,7 +58,7 @@ import coil3.request.ImageRequest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import com.eargasm.music.LocalPlayerAwareWindowInsets
 import com.eargasm.music.R
-import com.eargasm.music.innertube.models.BrowseEndpoint
+import moe.rukamori.archivetune.innertube.models.BrowseEndpoint
 import com.eargasm.music.repository.moodAndGenresArtworkKey
 import com.eargasm.music.ui.component.NavigationTitle
 import com.eargasm.music.ui.component.shimmer.ShimmerHost

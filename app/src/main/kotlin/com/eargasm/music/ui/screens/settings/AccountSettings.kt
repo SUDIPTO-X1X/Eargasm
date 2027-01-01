@@ -112,8 +112,8 @@ import com.eargasm.music.constants.SelectedYtmPlaylistsKey
 import com.eargasm.music.constants.UseLoginForBrowse
 import com.eargasm.music.constants.VisitorDataKey
 import com.eargasm.music.constants.YtmSyncKey
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.utils.hasYouTubeLoginCookie
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.utils.hasYouTubeLoginCookie
 import com.eargasm.music.ui.component.IconButton
 import com.eargasm.music.ui.component.InfoLabel
 import com.eargasm.music.ui.component.TextFieldDialog

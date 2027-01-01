@@ -9,7 +9,7 @@ package com.eargasm.music.utils
 
 import android.content.Context
 import com.eargasm.music.db.entities.Song
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.ui.utils.getMusicVideoYTThumbnail
 import timber.log.Timber
 

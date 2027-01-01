@@ -12,7 +12,7 @@ import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import com.eargasm.music.constants.InnerTubeCookieKey
 import com.eargasm.music.constants.YtmSyncKey
-import com.eargasm.music.innertube.utils.hasYouTubeLoginCookie
+import moe.rukamori.archivetune.innertube.utils.hasYouTubeLoginCookie
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
 

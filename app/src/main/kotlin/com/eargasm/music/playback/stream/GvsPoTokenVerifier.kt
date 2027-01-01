@@ -7,8 +7,8 @@
 
 package com.eargasm.music.playback.stream
 
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiException
-import com.eargasm.music.morideobfuscator.youtubei.YoutubeiFailureKind
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiException
+import moe.rukamori.archivetune.morideobfuscator.youtubei.YoutubeiFailureKind
 import okhttp3.HttpUrl
 
 enum class GvsPoTokenBinding {

@@ -51,7 +51,7 @@ import com.eargasm.music.db.entities.Song
 import com.eargasm.music.extensions.isSyncEnabled
 import com.eargasm.music.extensions.isUserLoggedIn
 import com.eargasm.music.extensions.toMediaItem
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.playback.ExoDownloadService
 import com.eargasm.music.playback.queues.ListQueue
 import com.eargasm.music.playback.queues.YouTubeQueue

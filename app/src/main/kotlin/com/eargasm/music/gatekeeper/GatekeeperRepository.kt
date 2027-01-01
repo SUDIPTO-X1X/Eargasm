@@ -24,7 +24,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import com.eargasm.music.BuildConfig
 import com.eargasm.music.R
-import com.eargasm.music.innertube.NetworkGatekeeper
+import moe.rukamori.archivetune.innertube.NetworkGatekeeper
 import org.json.JSONObject
 import timber.log.Timber
 import java.io.IOException

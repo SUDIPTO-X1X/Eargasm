@@ -11,7 +11,7 @@ import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.eargasm.music.constants.EnableMegalobizLyricsKey
-import com.eargasm.music.megalobiz.MegalobizLyrics
+import moe.rukamori.archivetune.megalobiz.MegalobizLyrics
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
 

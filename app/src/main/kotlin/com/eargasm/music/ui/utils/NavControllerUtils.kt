@@ -9,7 +9,7 @@ package com.eargasm.music.ui.utils
 
 import android.net.Uri
 import androidx.navigation.NavController
-import com.eargasm.music.innertube.models.PODCAST_SHOW_BROWSE_PREFIX
+import moe.rukamori.archivetune.innertube.models.PODCAST_SHOW_BROWSE_PREFIX
 import com.eargasm.music.ui.screens.Screens
 
 internal fun NavController.navigateToArtist(artistId: String?) {

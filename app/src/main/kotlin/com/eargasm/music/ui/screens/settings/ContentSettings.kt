@@ -41,7 +41,7 @@ import androidx.navigation.NavController
 import com.eargasm.music.LocalPlayerAwareWindowInsets
 import com.eargasm.music.R
 import com.eargasm.music.constants.*
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.settings.AppLanguageOption
 import com.eargasm.music.ui.component.EditTextPreference
 import com.eargasm.music.ui.component.IconButton

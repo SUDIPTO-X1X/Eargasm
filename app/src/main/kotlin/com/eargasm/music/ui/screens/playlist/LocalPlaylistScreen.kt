@@ -98,8 +98,8 @@ import com.eargasm.music.db.entities.PlaylistSong
 import com.eargasm.music.extensions.move
 import com.eargasm.music.extensions.toMediaItem
 import com.eargasm.music.extensions.togglePlayPause
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import com.eargasm.music.models.toMediaMetadata
 import com.eargasm.music.playback.queues.ListQueue
 import com.eargasm.music.playback.queues.LocalMixQueue

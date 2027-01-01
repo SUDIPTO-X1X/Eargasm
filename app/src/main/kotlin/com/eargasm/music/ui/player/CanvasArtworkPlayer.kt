@@ -45,7 +45,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import com.eargasm.music.canvas.CanvasSource
 import com.eargasm.music.canvas.CanvasNetworkAccess
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.utils.StreamClientUtils
 import okhttp3.OkHttpClient
 import timber.log.Timber

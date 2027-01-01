@@ -25,11 +25,11 @@ import com.eargasm.music.browse.BrowseEvent
 import com.eargasm.music.browse.BrowseScreenState
 import com.eargasm.music.browse.LoadBrowseContinuationUseCase
 import com.eargasm.music.browse.LoadBrowseUseCase
-import com.eargasm.music.innertube.models.AlbumItem
-import com.eargasm.music.innertube.models.ArtistItem
-import com.eargasm.music.innertube.models.EpisodeItem
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.models.PodcastItem
+import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.ArtistItem
+import moe.rukamori.archivetune.innertube.models.EpisodeItem
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.PodcastItem
 import com.eargasm.music.utils.reportException
 import javax.inject.Inject
 

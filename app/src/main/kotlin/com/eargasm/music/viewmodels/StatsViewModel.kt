@@ -34,7 +34,7 @@ import com.eargasm.music.db.entities.ListeningSummary
 import com.eargasm.music.db.entities.ListeningTotals
 import com.eargasm.music.db.entities.Song
 import com.eargasm.music.db.entities.SongWithStats
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.ui.screens.OptionStats
 import com.eargasm.music.utils.reportException
 import java.time.Duration

@@ -46,10 +46,10 @@ import com.eargasm.music.extensions.filterBlockedArtists
 import com.eargasm.music.extensions.filterExplicit
 import com.eargasm.music.extensions.filterExplicitAlbums
 import com.eargasm.music.extensions.filterVideo
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.filterExplicit
-import com.eargasm.music.innertube.models.filterVideo
-import com.eargasm.music.innertube.pages.ArtistPage
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.filterExplicit
+import moe.rukamori.archivetune.innertube.models.filterVideo
+import moe.rukamori.archivetune.innertube.pages.ArtistPage
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
 import com.eargasm.music.utils.reportException

@@ -19,8 +19,8 @@ import kotlinx.coroutines.withContext
 import com.eargasm.music.constants.HistorySource
 import com.eargasm.music.db.MusicDatabase
 import com.eargasm.music.db.entities.EventWithSong
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.pages.HistoryPage
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.pages.HistoryPage
 import com.eargasm.music.utils.reportException
 import timber.log.Timber
 import java.time.DayOfWeek

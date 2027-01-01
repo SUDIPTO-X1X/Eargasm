@@ -22,10 +22,10 @@ import kotlinx.coroutines.sync.withPermit
 import com.eargasm.music.R
 import com.eargasm.music.constants.QuickPicks
 import com.eargasm.music.constants.QuickPicksDisplayMode
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.YTItem
-import com.eargasm.music.innertube.pages.HomePage
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.pages.HomePage
 import java.util.Locale
 import javax.inject.Inject
 

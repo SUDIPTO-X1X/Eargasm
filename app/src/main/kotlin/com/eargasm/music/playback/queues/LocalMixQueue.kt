@@ -13,8 +13,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import com.eargasm.music.db.MusicDatabase
 import com.eargasm.music.extensions.toMediaItem
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import com.eargasm.music.models.MediaMetadata
 
 class LocalMixQueue(

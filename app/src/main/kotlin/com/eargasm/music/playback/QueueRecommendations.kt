@@ -7,7 +7,7 @@
 
 package com.eargasm.music.playback
 
-import com.eargasm.music.innertube.pages.QueueChip
+import moe.rukamori.archivetune.innertube.pages.QueueChip
 
 data class QueueRecommendations(
     val chips: List<QueueChip> = emptyList(),

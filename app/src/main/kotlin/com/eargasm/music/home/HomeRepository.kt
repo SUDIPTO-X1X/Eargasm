@@ -24,11 +24,11 @@ import com.eargasm.music.constants.ShowHomeCategoryChipsKey
 import com.eargasm.music.db.MusicDatabase
 import com.eargasm.music.db.entities.Song
 import com.eargasm.music.extensions.toEnum
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.Album
-import com.eargasm.music.innertube.models.Artist
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.WatchEndpoint
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.Album
+import moe.rukamori.archivetune.innertube.models.Artist
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint
 import com.eargasm.music.utils.dataStore
 import timber.log.Timber
 import java.util.Locale

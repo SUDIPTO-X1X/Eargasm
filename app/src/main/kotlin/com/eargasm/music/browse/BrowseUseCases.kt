@@ -10,8 +10,8 @@ package com.eargasm.music.browse
 import androidx.annotation.StringRes
 import com.google.common.collect.ImmutableList
 import com.eargasm.music.R
-import com.eargasm.music.innertube.models.PODCAST_LIBRARY_BROWSE_ID
-import com.eargasm.music.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.models.PODCAST_LIBRARY_BROWSE_ID
+import moe.rukamori.archivetune.innertube.models.YTItem
 import javax.inject.Inject
 
 data class BrowseLoadResult(

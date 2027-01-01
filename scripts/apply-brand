@@ -21,6 +21,7 @@ What it does:
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -58,6 +59,28 @@ PROCESS_ROOT_FILES = {
     "ArchiveTuneKoiverseServer.txt",
     "EargasmTogetherServer.txt",
 }
+# Upstream library submodules keep their original moe.rukamori.archivetune.*
+# package names. Their source is never rewritten here; app/local-module imports
+# that target them are preserved with the old package prefix.
+SUBMODULE_DIRS = {"core", "lyrics", "IconPack", "morideobfuscator"}
+SUBMODULE_PACKAGE_ROOTS = (
+    "betterlyrics",
+    "binimum",
+    "innertube",
+    "kugou",
+    "lrclib",
+    "lrcred",
+    "megalobiz",
+    "morideobfuscator",
+    "paxsenix",
+    "simpmusic",
+    "unison",
+    "youlyplus",
+)
+SUBMODULE_REF_RE = re.compile(
+    rf"(?<![\w.])(?:{re.escape(NEW_PKG_DOT)}|{re.escape(OLD_PKG_DOT)})\."
+    rf"({'|'.join(SUBMODULE_PACKAGE_ROOTS)})(?![\w])"
+)
 SKIP_DIRS = {".git", ".gradle", "build", ".idea", ".NO_AI"}
 
 # Compatibility / GPL / K1 strings that must survive every scan. Order matters:
@@ -143,7 +166,15 @@ def log(message: str) -> None:
 
 
 def is_skipped(path: Path) -> bool:
-    return any(part in SKIP_DIRS for part in path.parts)
+    # Only the top-level submodule checkouts are skipped; app package folders
+    # such as app/.../music/lyrics must still be processed.
+    try:
+        rel = path.resolve().relative_to(ROOT)
+    except ValueError:
+        rel = path
+    if rel.parts and rel.parts[0] in SUBMODULE_DIRS:
+        return True
+    return any(part in SKIP_DIRS for part in rel.parts)
 
 
 def move_tree(src: Path, dst: Path) -> bool:
@@ -278,6 +309,19 @@ def apply_protected(text: str) -> tuple[str, dict[str, str]]:
     return text, placeholders
 
 
+def protect_submodule_packages(text: str) -> tuple[str, dict[str, str]]:
+    """Keep references to upstream submodule packages as moe.rukamori.archivetune.*."""
+    placeholders: dict[str, str] = {}
+
+    def replace(match: re.Match[str]) -> str:
+        root = match.group(1)
+        key = f"\x00EARGSM_SUBMOD_{root}\x00"
+        placeholders[key] = f"{OLD_PKG_DOT}.{root}"
+        return key
+
+    return SUBMODULE_REF_RE.sub(replace, text), placeholders
+
+
 def restore_protected(text: str, placeholders: dict[str, str]) -> str:
     for key, token in placeholders.items():
         text = text.replace(key, token)
@@ -287,6 +331,11 @@ def restore_protected(text: str, placeholders: dict[str, str]) -> str:
 def transform_text(path: Path, text: str) -> str:
     # Protect compatibility/K1/header tokens.
     text, placeholders = apply_protected(text)
+
+    # Keep imports/qualified names that resolve to core, lyrics, or
+    # morideobfuscator classes on their original upstream package prefix.
+    text, submodule_placeholders = protect_submodule_packages(text)
+    placeholders.update(submodule_placeholders)
 
     # File-scoped quoted K1/compat values.
     if path.name in QUOTED_KEEP_FILES and '"archivetune"' in text:

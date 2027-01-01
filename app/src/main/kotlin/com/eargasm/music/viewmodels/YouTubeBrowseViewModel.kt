@@ -24,7 +24,7 @@ import com.eargasm.music.browse.GenreSourceState
 import com.eargasm.music.browse.GenreTab
 import com.eargasm.music.browse.LoadGenreDiscoveryUseCase
 import com.eargasm.music.browse.genreKey
-import com.eargasm.music.innertube.models.BrowseEndpoint
+import moe.rukamori.archivetune.innertube.models.BrowseEndpoint
 import com.eargasm.music.utils.reportException
 import javax.inject.Inject
 

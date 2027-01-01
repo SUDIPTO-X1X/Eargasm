@@ -39,7 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.eargasm.music.LocalPlayerAwareWindowInsets
 import com.eargasm.music.R
-import com.eargasm.music.innertube.utils.hasCompleteYouTubeLoginCookies
+import moe.rukamori.archivetune.innertube.utils.hasCompleteYouTubeLoginCookies
 import com.eargasm.music.ui.component.IconButton
 import com.eargasm.music.ui.utils.backToMain
 import com.eargasm.music.utils.resetAuthWebViewSession

@@ -44,7 +44,7 @@ import com.eargasm.music.LocalPlayerConnection
 import com.eargasm.music.R
 import com.eargasm.music.constants.ListItemHeight
 import com.eargasm.music.extensions.togglePlayPause
-import com.eargasm.music.innertube.models.*
+import moe.rukamori.archivetune.innertube.models.*
 import com.eargasm.music.models.toMediaMetadata
 import com.eargasm.music.playback.queues.YouTubeQueue
 import com.eargasm.music.ui.component.LocalMenuState

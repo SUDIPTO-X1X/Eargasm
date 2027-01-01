@@ -9,7 +9,7 @@ package com.eargasm.music.lyrics
 
 import android.content.Context
 import android.util.Log
-import com.eargasm.music.betterlyrics.BetterLyrics
+import moe.rukamori.archivetune.betterlyrics.BetterLyrics
 import com.eargasm.music.constants.EnableBetterLyricsKey
 import com.eargasm.music.utils.GlobalLog
 import com.eargasm.music.utils.dataStore

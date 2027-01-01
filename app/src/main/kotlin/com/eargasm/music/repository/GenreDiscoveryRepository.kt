@@ -13,9 +13,9 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import com.eargasm.music.browse.GenreSource
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.BrowseEndpoint
-import com.eargasm.music.innertube.pages.BrowseResult
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.BrowseEndpoint
+import moe.rukamori.archivetune.innertube.pages.BrowseResult
 import javax.inject.Inject
 import javax.inject.Singleton
 

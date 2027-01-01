@@ -18,7 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import com.eargasm.music.R
-import com.eargasm.music.innertube.models.BrowseEndpoint
+import moe.rukamori.archivetune.innertube.models.BrowseEndpoint
 import com.eargasm.music.repository.MoodAndGenresArtworkRepository
 import com.eargasm.music.search.LoadSearchDiscoveryUseCase
 import com.eargasm.music.search.SearchDiscoveryUiModel

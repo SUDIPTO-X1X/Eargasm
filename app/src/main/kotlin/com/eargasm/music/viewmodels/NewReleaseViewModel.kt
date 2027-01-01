@@ -26,11 +26,11 @@ import com.eargasm.music.constants.HideExplicitKey
 import com.eargasm.music.constants.HideVideoKey
 import com.eargasm.music.db.MusicDatabase
 import com.eargasm.music.extensions.filterBlockedArtists
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.AlbumItem
-import com.eargasm.music.innertube.models.AlbumReleaseType
-import com.eargasm.music.innertube.models.filterExplicit
-import com.eargasm.music.innertube.models.filterVideo
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.AlbumReleaseType
+import moe.rukamori.archivetune.innertube.models.filterExplicit
+import moe.rukamori.archivetune.innertube.models.filterVideo
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
 import com.eargasm.music.utils.reportException

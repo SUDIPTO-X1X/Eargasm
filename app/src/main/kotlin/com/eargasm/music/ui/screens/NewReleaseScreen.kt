@@ -83,7 +83,7 @@ import com.eargasm.music.LocalPlayerAwareWindowInsets
 import com.eargasm.music.LocalPlayerConnection
 import com.eargasm.music.R
 import com.eargasm.music.constants.GridThumbnailHeight
-import com.eargasm.music.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.AlbumItem
 import com.eargasm.music.ui.component.IconButton
 import com.eargasm.music.ui.component.LocalMenuState
 import com.eargasm.music.ui.component.YouTubeGridItem

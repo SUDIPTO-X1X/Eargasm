@@ -8,7 +8,7 @@
 package com.eargasm.music.lyrics
 
 import android.content.Context
-import com.eargasm.music.betterlyrics.BetterLyrics
+import moe.rukamori.archivetune.betterlyrics.BetterLyrics
 import com.eargasm.music.constants.EnableBetterLyricsPortatoKey
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get

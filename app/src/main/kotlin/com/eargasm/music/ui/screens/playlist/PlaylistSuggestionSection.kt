@@ -51,7 +51,7 @@ import com.eargasm.music.LocalPlayerConnection
 import com.eargasm.music.R
 import com.eargasm.music.extensions.toMediaItem
 import com.eargasm.music.extensions.togglePlayPause
-import com.eargasm.music.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.SongItem
 import com.eargasm.music.playback.queues.ListQueue
 import com.eargasm.music.ui.component.DefaultDialog
 import com.eargasm.music.ui.component.IconButton

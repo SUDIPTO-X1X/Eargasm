@@ -15,8 +15,8 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import com.eargasm.music.db.entities.ArtistEntity
 import com.eargasm.music.db.entities.Song
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.SongItem
 import com.eargasm.music.models.ImportSource
 import com.eargasm.music.models.ImportedSongResult
 import com.eargasm.music.models.toMediaMetadata

@@ -62,8 +62,8 @@ import com.eargasm.music.constants.ListThumbnailSize
 import com.eargasm.music.constants.SpeedDialSongIdsKey
 import com.eargasm.music.db.entities.Song
 import com.eargasm.music.extensions.toMediaItem
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.AlbumItem
 import com.eargasm.music.playback.ExoDownloadService
 import com.eargasm.music.playback.queues.YouTubeAlbumRadio
 import com.eargasm.music.ui.component.ListDialog

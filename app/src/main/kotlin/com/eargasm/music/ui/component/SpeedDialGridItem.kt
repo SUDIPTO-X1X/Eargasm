@@ -43,8 +43,8 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import com.eargasm.music.R
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.YTItem
 import com.eargasm.music.ui.utils.YtimgResizePolicy
 import com.eargasm.music.ui.utils.resize
 

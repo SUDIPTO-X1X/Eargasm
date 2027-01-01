@@ -11,7 +11,7 @@ import androidx.media3.common.MediaItem
 import com.eargasm.music.extensions.ExtraIsMusicVideo
 import com.eargasm.music.extensions.metadata
 import com.eargasm.music.models.MediaMetadata
-import com.eargasm.music.innertube.pages.QueueChip
+import moe.rukamori.archivetune.innertube.pages.QueueChip
 
 interface Queue {
     val preloadItem: MediaMetadata?

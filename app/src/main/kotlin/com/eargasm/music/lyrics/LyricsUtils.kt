@@ -13,8 +13,8 @@ import androidx.compose.runtime.Immutable
 import com.atilika.kuromoji.ipadic.Tokenizer
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import com.eargasm.music.betterlyrics.QRCParser
-import com.eargasm.music.betterlyrics.TTMLParser
+import moe.rukamori.archivetune.betterlyrics.QRCParser
+import moe.rukamori.archivetune.betterlyrics.TTMLParser
 import com.eargasm.music.db.entities.LyricsEntity
 import java.lang.Character.UnicodeScript
 

@@ -9,7 +9,7 @@ package com.eargasm.music.lyrics
 
 import android.content.Context
 import com.eargasm.music.constants.EnablePaxsenixMusixmatchLyricsKey
-import com.eargasm.music.paxsenix.PaxsenixLyrics
+import moe.rukamori.archivetune.paxsenix.PaxsenixLyrics
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get
 

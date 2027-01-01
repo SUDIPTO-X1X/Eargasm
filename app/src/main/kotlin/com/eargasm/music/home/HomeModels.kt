@@ -14,8 +14,8 @@ import com.eargasm.music.constants.QuickPicks
 import com.eargasm.music.constants.QuickPicksDisplayMode
 import com.eargasm.music.db.entities.LocalItem
 import com.eargasm.music.db.entities.Song
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.pages.HomePage
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.pages.HomePage
 import com.eargasm.music.models.SimilarRecommendation
 import com.eargasm.music.podcast.PodcastPlaybackRequest
 

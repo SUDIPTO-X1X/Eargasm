@@ -10,10 +10,10 @@ package com.eargasm.music.models
 import androidx.compose.runtime.Immutable
 import com.eargasm.music.db.entities.Song
 import com.eargasm.music.db.entities.SongEntity
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.EpisodeItem
-import com.eargasm.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_OMV
-import com.eargasm.music.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_UGC
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.EpisodeItem
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_OMV
+import moe.rukamori.archivetune.innertube.models.WatchEndpoint.WatchEndpointMusicSupportedConfigs.WatchEndpointMusicConfig.Companion.MUSIC_VIDEO_TYPE_UGC
 import com.eargasm.music.ui.utils.YtimgResizePolicy
 import com.eargasm.music.ui.utils.resize
 import com.eargasm.music.utils.isLocalMediaId

@@ -10,8 +10,8 @@ package com.eargasm.music.lyrics
 import android.content.Context
 import android.util.Log
 import com.eargasm.music.constants.EnableUnisonLyricsKey
-import com.eargasm.music.unison.Unison
-import com.eargasm.music.unison.models.UnisonLyrics
+import moe.rukamori.archivetune.unison.Unison
+import moe.rukamori.archivetune.unison.models.UnisonLyrics
 import com.eargasm.music.utils.GlobalLog
 import com.eargasm.music.utils.dataStore
 import com.eargasm.music.utils.get

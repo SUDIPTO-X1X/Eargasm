@@ -11,11 +11,11 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import com.google.common.collect.ImmutableList
 import com.eargasm.music.R
-import com.eargasm.music.innertube.models.AlbumItem
-import com.eargasm.music.innertube.models.BrowseEndpoint
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.models.SongItem
-import com.eargasm.music.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.BrowseEndpoint
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.models.YTItem
 
 enum class GenreTab(@param:StringRes val titleRes: Int) {
     ALL(R.string.filter_all),

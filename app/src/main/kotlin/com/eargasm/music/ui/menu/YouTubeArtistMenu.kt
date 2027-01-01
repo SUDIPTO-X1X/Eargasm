@@ -24,7 +24,7 @@ import com.eargasm.music.LocalPlayerConnection
 import com.eargasm.music.R
 import com.eargasm.music.constants.SpeedDialSongIdsKey
 import com.eargasm.music.db.entities.ArtistEntity
-import com.eargasm.music.innertube.models.ArtistItem
+import moe.rukamori.archivetune.innertube.models.ArtistItem
 import com.eargasm.music.playback.queues.YouTubeQueue
 import com.eargasm.music.ui.component.MenuAction
 import com.eargasm.music.ui.component.MenuArtworkStyle

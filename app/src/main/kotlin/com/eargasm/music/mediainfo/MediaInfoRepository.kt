@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 import com.eargasm.music.db.MusicDatabase
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 import com.eargasm.music.modules.ModuleCapabilities
 import com.eargasm.music.modules.ModuleContentRepository
 import com.eargasm.music.modules.ModuleException

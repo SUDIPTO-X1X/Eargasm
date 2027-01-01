@@ -53,10 +53,10 @@ import com.eargasm.music.browse.BrowseScreenState
 import com.eargasm.music.browse.BrowseUiState
 import com.eargasm.music.constants.GridThumbnailHeight
 import com.eargasm.music.extensions.toMediaItem
-import com.eargasm.music.innertube.models.AlbumItem
-import com.eargasm.music.innertube.models.ArtistItem
-import com.eargasm.music.innertube.models.PlaylistItem
-import com.eargasm.music.innertube.models.YTItem
+import moe.rukamori.archivetune.innertube.models.AlbumItem
+import moe.rukamori.archivetune.innertube.models.ArtistItem
+import moe.rukamori.archivetune.innertube.models.PlaylistItem
+import moe.rukamori.archivetune.innertube.models.YTItem
 import com.eargasm.music.playback.queues.ListQueue
 import com.eargasm.music.ui.component.IconButton
 import com.eargasm.music.ui.component.LocalMenuState

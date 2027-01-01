@@ -8,7 +8,7 @@
 package com.eargasm.music.ui.menu
 
 import com.eargasm.music.db.entities.PlaylistSongMap
-import com.eargasm.music.innertube.YouTube
+import moe.rukamori.archivetune.innertube.YouTube
 
 suspend fun removeSongFromRemotePlaylist(
     playlistBrowseId: String,

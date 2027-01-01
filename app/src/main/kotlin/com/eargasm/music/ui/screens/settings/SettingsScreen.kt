@@ -74,7 +74,7 @@ import com.eargasm.music.constants.AccountChannelHandleKey
 import com.eargasm.music.constants.AccountEmailKey
 import com.eargasm.music.constants.AccountNameKey
 import com.eargasm.music.constants.InnerTubeCookieKey
-import com.eargasm.music.innertube.utils.hasYouTubeLoginCookie
+import moe.rukamori.archivetune.innertube.utils.hasYouTubeLoginCookie
 import com.eargasm.music.ui.component.IconButton
 import com.eargasm.music.ui.utils.appBarScrollBehavior
 import com.eargasm.music.ui.utils.backToMain

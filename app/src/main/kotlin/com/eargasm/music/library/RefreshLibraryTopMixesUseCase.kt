@@ -26,8 +26,8 @@ import com.eargasm.music.constants.AiRequestParametersKey
 import com.eargasm.music.constants.AiSelectedModelKey
 import com.eargasm.music.db.entities.Song
 import com.eargasm.music.extensions.toEnum
-import com.eargasm.music.innertube.YouTube
-import com.eargasm.music.innertube.models.SongItem
+import moe.rukamori.archivetune.innertube.YouTube
+import moe.rukamori.archivetune.innertube.models.SongItem
 import com.eargasm.music.models.MediaMetadata
 import com.eargasm.music.models.toMediaMetadata
 import com.eargasm.music.repository.LibraryTopMixRepository
@@ -336,7 +336,7 @@ private fun String.matchesComparableTitle(other: String): Boolean {
         (self == target || (self.length > 3 && target.contains(self)) || (target.length > 3 && self.contains(target)))
 }
 
-private fun List<com.eargasm.music.innertube.models.Artist>.matchesAnyLocalArtist(song: Song): Boolean {
+private fun List<moe.rukamori.archivetune.innertube.models.Artist>.matchesAnyLocalArtist(song: Song): Boolean {
     val remoteArtists = map { it.name.normalizedForMixMatch() }.filter { it.isNotBlank() }
     val localArtists = song.artists.map { it.name.normalizedForMixMatch() }.filter { it.isNotBlank() }
     if (remoteArtists.isEmpty() || localArtists.isEmpty()) return false
