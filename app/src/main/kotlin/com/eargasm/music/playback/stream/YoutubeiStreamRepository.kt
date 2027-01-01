@@ -372,7 +372,7 @@ class YoutubeiStreamRepository
             const val STREAM_PROBE_TIMEOUT_SECONDS = 10L
             const val MAX_TOKEN_GENERATOR_ATTEMPTS = 3
             val AUTHENTICATED_STREAM_CLIENTS = setOf("WEB_CREATOR")
-            val ANONYMOUS_STREAM_CLIENTS = setOf("ANDROID_VR", "IOS", "VISIONOS", "MWEB")
+            val ANONYMOUS_STREAM_CLIENTS = setOf("IOS", "VISIONOS", "ANDROID_VR", "MWEB")
             val CONTENT_CONFIRMATION_REASONS =
                 listOf(
                     "confirm your age",
