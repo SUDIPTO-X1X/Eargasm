@@ -1,0 +1,60 @@
+name: Feature Request
+description: Share an idea to improve Eargasm
+labels: [ENHANCEMENT]
+body:
+  - type: checkboxes
+    id: pre-submission-checklist
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I searched existing issues to make sure this was not requested before.
+          required: true
+        - label: This request covers a single, specific improvement.
+          required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - New feature
+        - UI / design improvement
+        - Performance / optimization
+        - Audio experience
+        - Translation / localization
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem-statement
+    attributes:
+      label: Problem or limitation
+      description: What problem would this solve?
+      placeholder: Describe the current pain point or gap in functionality.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: Proposed solution
+      description: Describe what you want to happen and how it should work in Eargasm.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives-considered
+    attributes:
+      label: Alternatives considered
+      description: Any alternative solutions or workarounds you have considered.
+    validations:
+      required: false
+
+  - type: textarea
+    id: visual-evidence
+    attributes:
+      label: Mockups or screenshots
+      description: Optional visual context that helps explain the request.
+    validations:
+      required: false

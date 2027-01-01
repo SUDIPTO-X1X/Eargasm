@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""Static verification for the Eargasm rebrand (P1 full rename).
+
+Run from anywhere:
+
+    python scripts/verify-brand
+
+Exit code 0 means every invariant below holds. This is a source-level check
+(no Android SDK or Gradle build required).
+"""
+
+from __future__ import annotations
+
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+SERVER = "https://eargasmbackend-data-api-ten.vercel.app"
+TOGETHER = "https://eargasm-backend.sudiptoday2000.workers.dev"
+GITHUB = "https://github.com/SUDIPTO-X1X/Eargasm"
+UPSTREAM_DISCORD_APP_ID = "1165706613961789445"
+
+SKIP_DIRS = {".git", ".gradle", "build", "scripts"}
+# Third-party upstream submodules stay untouched and are not part of the Eargasm rebrand.
+SUBMODULE_DIRS = {"core", "lyrics", "IconPack", "morideobfuscator"}
+TEXT_SUFFIXES = {
+    ".kt",
+    ".kts",
+    ".java",
+    ".xml",
+    ".cpp",
+    ".h",
+    ".map",
+    ".pro",
+    ".json",
+    ".txt",
+    ".yml",
+    ".yaml",
+    ".toml",
+    ".properties",
+    ".gradle",
+    ".md",
+    ".py",
+    ".sh",
+}
+
+errors: list[str] = []
+checks = 0
+
+
+def check(condition: bool, message: str) -> None:
+    global checks
+    checks += 1
+    if not condition:
+        errors.append(message)
+
+
+def read(rel: str) -> str:
+    path = ROOT / rel
+    if not path.is_file():
+        errors.append(f"missing file: {rel}")
+        return ""
+    return path.read_text(encoding="utf-8", errors="surrogateescape")
+
+
+def walk_files(suffixes: set[str] | None = None):
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        if Path(dirpath) == ROOT:
+            dirnames[:] = [d for d in dirnames if d not in SUBMODULE_DIRS]
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for name in filenames:
+            path = Path(dirpath) / name
+            if suffixes is not None and path.suffix.lower() not in suffixes:
+                continue
+            yield path
+
+
+def rel(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix()
+
+
+# ---------------------------------------------------------------------------
+# 1. No legacy package references anywhere outside the codemod script itself.
+# ---------------------------------------------------------------------------
+legacy_pkg = re.compile(r"moe[./_](?:rukamori|koiverse)")
+for path in walk_files(TEXT_SUFFIXES):
+    text = path.read_text(encoding="utf-8", errors="surrogateescape")
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if legacy_pkg.search(line):
+            errors.append(f"legacy package reference: {rel(path)}:{lineno}: {line.strip()[:160]}")
+            break
+
+# ---------------------------------------------------------------------------
+# 2. Package declarations match source directory layout.
+# ---------------------------------------------------------------------------
+source_roots: list[Path] = []
+for module in ("app", "canvas", "lastfm", "modules", "shazamkit", "spotifycore", "buildSrc"):
+    base = ROOT / module
+    if not base.is_dir():
+        continue
+    for dirpath, dirnames, _ in os.walk(base):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        current = Path(dirpath)
+        if current.name in {"kotlin", "java"}:
+            source_roots.append(current)
+    spotify_src = base / "src"
+    if module == "spotifycore" and spotify_src.is_dir() and spotify_src not in source_roots:
+        source_roots.append(spotify_src)
+
+checked_sources = 0
+for src_root in source_roots:
+    for dirpath, dirnames, filenames in os.walk(src_root):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        for name in filenames:
+            if not name.endswith((".kt", ".java")):
+                continue
+            path = Path(dirpath) / name
+            checked_sources += 1
+            text = path.read_text(encoding="utf-8", errors="surrogateescape")
+            match = re.search(r"^package\s+([\w.]+)", text, re.MULTILINE)
+            relative_dir = path.parent.relative_to(src_root)
+            expected = "" if relative_dir == Path(".") else relative_dir.as_posix().replace("/", ".")
+            actual = match.group(1) if match else ""
+            if actual != expected:
+                errors.append(f"package mismatch: {rel(path)} declares {actual or '<default>'}, expected {expected or '<default>'}")
+check(checked_sources > 500, f"expected >500 source files to verify, found {checked_sources}")
+
+# ---------------------------------------------------------------------------
+# 3. Identity and configuration wiring.
+# ---------------------------------------------------------------------------
+app_gradle = read("app/build.gradle.kts")
+check('namespace = "com.eargasm.music"' in app_gradle, "app namespace is not com.eargasm.music")
+check('applicationId = "com.eargasm.music"' in app_gradle, "applicationId is not com.eargasm.music")
+check('targetActivityClassName.set("com.eargasm.music.MainActivity")' in app_gradle, "targetActivityClassName not updated")
+check(f'fallbackDataServerUrl = "{SERVER}"' in app_gradle, "fallbackDataServerUrl not wired to Eargasm backend")
+check('?: "SUDIPTO-X1X"' in app_gradle, "default GITHUB_OWNER is not SUDIPTO-X1X")
+check('?: "Eargasm"' in app_gradle, "default GITHUB_REPO is not Eargasm")
+check(UPSTREAM_DISCORD_APP_ID not in app_gradle, "upstream Discord application ID still present in app/build.gradle.kts")
+check("rootProject.name = \"Eargasm\"" in read("settings.gradle.kts"), "settings.gradle.kts rootProject is not Eargasm")
+check(read("DataServer.txt").strip() == SERVER, "DataServer.txt is not the Eargasm backend URL")
+check(read("EargasmTogetherServer.txt").strip() == TOGETHER, "EargasmTogetherServer.txt is not the Together Worker URL")
+
+# ---------------------------------------------------------------------------
+# 4. Endpoint and credit wiring.
+# ---------------------------------------------------------------------------
+together_endpoint = read("app/src/main/kotlin/com/eargasm/music/together/TogetherOnlineEndpoint.kt")
+check(f"{SERVER}/together-endpoint.txt" in together_endpoint, "Together discovery URL not wired")
+news = read("app/src/main/kotlin/com/eargasm/music/repository/NewsRepository.kt")
+check(f"{SERVER}/news/metadata.json" in news, "news metadata URL not wired")
+check(f"{SERVER}/news/content/" in news, "news content URL not wired")
+support = read("app/src/gms/kotlin/com/eargasm/music/ads/data/BrowserSupportPageRepository.kt")
+check(f"{SERVER}/support/" in support, "support page URL not wired")
+about_vm = read("app/src/main/kotlin/com/eargasm/music/viewmodels/AboutViewModel.kt")
+check(GITHUB in about_vm, "About primary GitHub link not Eargasm")
+check(f"{SERVER}/support/" in about_vm and f"{SERVER}/privacy/" in about_vm, "About support/privacy links not Eargasm backend")
+check("miuka.moe" not in about_vm, "About still links to miuka.moe")
+check('name = "Sudipto"' in about_vm, "About lead developer is not Sudipto")
+check("https://github.com/SUDIPTO-X1X" in about_vm, "About profile/GitHub owner not SUDIPTO-X1X")
+check("https://https://" not in about_vm, "About contains a malformed double-scheme URL")
+contributors = read("app/src/main/kotlin/com/eargasm/music/about/AboutContributorsRepository.kt")
+check('const val GitHubOwner = "SUDIPTO-X1X"' in contributors, "contributors repository owner not SUDIPTO-X1X")
+
+obsolete_code_tokens = [
+    "eargasm.vercel.app",
+    "eargasm-together.",
+    "archivetune.miuka.moe",
+    "miuka.moe",
+    "t.me/ArchiveTuneGC",
+    "discord.gg/archivetune",
+    UPSTREAM_DISCORD_APP_ID,
+]
+for path in walk_files(TEXT_SUFFIXES - {".py", ".sh"}):
+    text = path.read_text(encoding="utf-8", errors="surrogateescape")
+    for token in obsolete_code_tokens:
+        if token in text:
+            errors.append(f"obsolete token {token!r} in {rel(path)}")
+
+# ---------------------------------------------------------------------------
+# 4b. Docs, fastlane metadata, funding and workflow hygiene.
+# ---------------------------------------------------------------------------
+readme = read("README.md")
+check(GITHUB in readme, "README missing public repo URL")
+check("https://eargasmbackend-data-api-ten.vercel.app" in readme, "README missing backend site URL")
+check("Based on [ArchiveTune](https://github.com/rukamori/ArchiveTune)" in readme, "README missing upstream attribution")
+check("GNU GPL-3.0" in readme and "LICENSE" in readme, "README missing license statement")
+check("neutral teal **E** placeholders" in readme, "README missing placeholder-asset disclosure")
+license_text = read("LICENSE")
+check("GNU GENERAL PUBLIC LICENSE" in license_text and "Version 3" in license_text, "LICENSE is not GPL-3.0")
+check(not (ROOT / ".github" / "FUNDING.yml").exists(), "upstream FUNDING.yml should not be present")
+check((ROOT / ".github" / "workflows" / "build.yml").is_file(), "debug build workflow missing")
+for pg in ("PRIVACY.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "MODULES.md", "README_JA.md"):
+    check((ROOT / pg).is_file() and (ROOT / pg).stat().st_size > 200, f"doc missing or empty: {pg}")
+privacy_doc = read("PRIVACY.md")
+check("ArchiveTuneBackup" in privacy_doc and "eargasmbackend-data-api-ten.vercel.app" in privacy_doc,
+      "PRIVACY.md missing backup-compat or backend disclosure")
+contrib = read("CONTRIBUTING.md")
+check("scripts/apply-brand" in contrib and "scripts/verify-brand" in contrib, "CONTRIBUTING.md missing brand tooling notes")
+check("me@miuka.moe" not in read("CODE_OF_CONDUCT.md"), "CODE_OF_CONDUCT.md still has upstream contact")
+modules_doc = read("MODULES.md")
+check('"archivetune.module"' in modules_doc and "ARCHIVETUNE-MODULE-ATTESTATION-V1" in modules_doc,
+      "MODULES.md lost the documented K1 wire constants")
+check("moe.rukamori" not in modules_doc and "moe/rukamori" not in modules_doc, "MODULES.md still references upstream packages")
+for lang in ("en-US", "id"):
+    title = read(f"fastlane/metadata/android/{lang}/title.txt").strip()
+    check(title == "Eargasm", f"fastlane title for {lang} is {title!r}, expected 'Eargasm'")
+    short = read(f"fastlane/metadata/android/{lang}/short_description.txt")
+    full = read(f"fastlane/metadata/android/{lang}/full_description.txt")
+    check(20 <= len(short.strip()) <= 80, f"fastlane short description for {lang} has invalid length")
+    check(len(full.strip()) > 200, f"fastlane full description for {lang} is too short")
+    for text_name, text_value in (("short", short), ("full", full)):
+        check("archivetune" not in text_value.lower() and "rukamori" not in text_value.lower(),
+              f"fastlane {lang} {text_name} description still has upstream branding")
+for icon_rel in ("fastlane/metadata/android/en-US/images/icon.png",
+                 "fastlane/metadata/android/en-US/images/RPC/pause_icon.png"):
+    icon_path = ROOT / icon_rel
+    check(icon_path.is_file() and icon_path.stat().st_size > 100, f"missing Discord/store image: {icon_rel}")
+
+# ---------------------------------------------------------------------------
+# 4c. Working tree hygiene: no secrets, conflict markers or stray files.
+# ---------------------------------------------------------------------------
+for dirpath, dirnames, filenames in os.walk(ROOT):
+    if Path(dirpath) == ROOT:
+        dirnames[:] = [d for d in dirnames if d not in SUBMODULE_DIRS]
+    dirnames[:] = [d for d in dirnames if d not in {".git", ".gradle", "build"}]
+    for name in filenames:
+        lower = name.lower()
+        path = Path(dirpath) / name
+        rel_name = rel(path)
+        bad_secret_file = (
+            lower in {"local.properties", ".env", ".dev.vars", "keystore.properties"}
+            or lower.startswith(".env.")
+            or lower.endswith((".jks", ".keystore", ".apk", ".aab"))
+            or "/keystore/" in f"/{rel_name}/"
+        )
+        check(not bad_secret_file, f"secret/signing/build file must not be present: {rel_name}")
+conflict_re = re.compile(r"^(?:<<<<<<< |=======\s*$|>>>>>>> )", re.MULTILINE)
+for path in walk_files(TEXT_SUFFIXES - {".py", ".sh"}):
+    text = path.read_text(encoding="utf-8", errors="surrogateescape")
+    if conflict_re.search(text):
+        errors.append(f"merge-conflict marker found in {rel(path)}")
+secret_re = re.compile(r"(?:ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY)")
+for path in walk_files(TEXT_SUFFIXES - {".py", ".sh"}):
+    text = path.read_text(encoding="utf-8", errors="surrogateescape")
+    if secret_re.search(text):
+        errors.append(f"possible secret material in {rel(path)}")
+
+# ---------------------------------------------------------------------------
+# 5. Manifest: deep links and themes.
+# ---------------------------------------------------------------------------
+manifest = read("app/src/main/AndroidManifest.xml")
+check('android:scheme="eargasm"' in manifest, "manifest missing eargasm:// scheme")
+check('android:scheme="archivetune" android:host="module-session"' in manifest,
+      "manifest lost K1 archivetune://module-session filter")
+check("Theme.Eargasm" in manifest and "Theme.ArchiveTune" not in manifest, "manifest themes not renamed to Theme.Eargasm")
+main_activity = read("app/src/main/kotlin/com/eargasm/music/MainActivity.kt")
+check('uri.scheme.equals("eargasm", ignoreCase = true) && authority == "together"' in main_activity,
+      "MainActivity together deep link not eargasm://")
+check('uri.scheme.equals("eargasm", ignoreCase = true) && authority == "login"' in main_activity,
+      "MainActivity login deep link not eargasm://")
+check('return "eargasm://together?$q"' in read("app/src/main/kotlin/com/eargasm/music/together/TogetherLink.kt"),
+      "TogetherLink generator not eargasm://")
+check('eargasm://login?url=' in read("app/src/main/kotlin/com/eargasm/music/playback/MusicService.kt"),
+      "MusicService login deep link not eargasm://")
+
+# ---------------------------------------------------------------------------
+# 6. Intentional compatibility (K1, backup format, Last.fm keys).
+# ---------------------------------------------------------------------------
+k1_expected = {
+    "modules/src/main/kotlin/com/eargasm/music/modules/ModulePackageReader.kt": [
+        '"archivetune.module"', '"archivetune"',
+    ],
+    "modules/src/main/kotlin/com/eargasm/music/modules/ModuleAppAttestation.kt": [
+        "X-ArchiveTune-Attestation",
+        "ARCHIVETUNE-MODULE-ATTESTATION-V1",
+        "ARCHIVETUNE-MODULE-REQUEST-V1",
+        "archivetune.module.attestation.",
+    ],
+    "modules/src/main/kotlin/com/eargasm/music/modules/ModuleRuntimeStorage.kt": ["archivetune.module.runtime"],
+    "modules/src/main/kotlin/com/eargasm/music/modules/ModuleSignedSession.kt": [
+        'uri.scheme != "archivetune"',
+        'uri.host != "module-session"',
+        'const val CALLBACK = "archivetune://module-session"',
+    ],
+    "app/src/main/kotlin/com/eargasm/music/backup/BackupArchiveRepository.kt": ['"ArchiveTuneBackup"'],
+    "app/src/gms/kotlin/com/eargasm/music/backup/drive/DriveBackupRepository.kt": [
+        '"ArchiveTuneBackup"', '"ArchiveTune.backup"',
+    ],
+    "lastfm/src/main/kotlin/com/eargasm/music/lastfm/LastFM.kt": [
+        'const val FALLBACK_COMPAT_API_KEY = "archivetune"',
+        'const val FALLBACK_COMPAT_SECRET = "archivetune"',
+    ],
+}
+for rel_path, tokens in k1_expected.items():
+    content = read(rel_path)
+    for token in tokens:
+        check(token in content, f"compatibility token missing: {token!r} in {rel_path}")
+
+# ---------------------------------------------------------------------------
+# 7. Attribution and GPL-3.0 notices.
+# ---------------------------------------------------------------------------
+eargasm_strings = read("app/src/main/res/values/eargasm_strings.xml")
+check("Based on ArchiveTune by Rukamori (GPL-3.0). Modified and rebranded as Eargasm." in eargasm_strings,
+      "upstream attribution string missing")
+check("Original ArchiveTune contributors" in eargasm_strings, "upstream contributors label missing")
+check("R.string.about_upstream_attribution" in read(
+    "app/src/main/kotlin/com/eargasm/music/ui/screens/settings/AboutScreen.kt"),
+    "About screen does not show attribution string")
+
+header_exempt = {
+    "app/src/main/kotlin/com/eargasm/music/utils/oem/MiPlayAudioSupport.kt",  # LGPL-2.1 Media Kit (Moriafly)
+}
+for path in walk_files({".kt"}):
+    path_rel = rel(path)
+    text = path.read_text(encoding="utf-8", errors="surrogateescape")
+    if path_rel in header_exempt:
+        check("Media Kit" in text and "Moriafly" in text and "Lesser General Public" in text,
+              "MiPlayAudioSupport lost its LGPL header")
+        continue
+    head = text[:400]
+    check("ArchiveTune (" in head and "Rukamori" in head and "GPL-3.0 License" in head,
+          f"missing GPL-3.0 upstream header: {path_rel}")
+
+# ---------------------------------------------------------------------------
+# 8. Remaining ArchiveTune mentions in code/config are only allowed remnants.
+# ---------------------------------------------------------------------------
+allowed_remnant_tokens = (
+    "ArchiveTune (2026)",
+    "Rukamori",  # header copyright / attribution lines
+    "X-ArchiveTune-Attestation",
+    "ARCHIVETUNE-MODULE-ATTESTATION-V1",
+    "ARCHIVETUNE-MODULE-REQUEST-V1",
+    "archivetune.module.attestation.",
+    "archivetune.module.runtime",
+    '"archivetune.module"',
+    '"archivetune"',
+    'uri.scheme != "archivetune"',
+    'const val CALLBACK = "archivetune://module-session"',
+    'android:scheme="archivetune" android:host="module-session"',
+    '"ArchiveTuneBackup"',
+    '"ArchiveTune.backup"',
+    "FALLBACK_COMPAT_API_KEY",
+    "FALLBACK_COMPAT_SECRET",
+    "about_upstream_attribution",
+    "about_archive_tune_team",
+)
+remnant_re = re.compile(r"archivetune", re.IGNORECASE)
+for path in walk_files({".kt", ".kts", ".java", ".xml", ".cpp", ".h", ".map", ".pro",
+                         ".json", ".txt", ".yml", ".yaml", ".toml", ".properties", ".gradle"}):
+    text = path.read_text(encoding="utf-8", errors="surrogateescape")
+    for lineno, line in enumerate(text.splitlines(), 1):
+        if not remnant_re.search(line):
+            continue
+        if any(token in line for token in allowed_remnant_tokens):
+            continue
+        errors.append(f"unexpected ArchiveTune remnant: {rel(path)}:{lineno}: {line.strip()[:160]}")
+
+# ---------------------------------------------------------------------------
+# 9. XML resources are well-formed UTF-8.
+# ---------------------------------------------------------------------------
+xml_count = 0
+for path in walk_files({".xml"}):
+    xml_count += 1
+    raw = path.read_bytes()
+    try:
+        raw.decode("utf-8")
+        ET.fromstring(raw)
+    except Exception as error:  # noqa: BLE001 - report any parse/decode failure
+        errors.append(f"invalid XML: {rel(path)} ({error})")
+check(xml_count > 100, f"expected many XML files, found {xml_count}")
+
+# ---------------------------------------------------------------------------
+# Report
+# ---------------------------------------------------------------------------
+if errors:
+    print(f"verify-brand: FAILED ({len(errors)} problem(s), {checks} checks)")
+    for item in errors:
+        print(f"  - {item}")
+    sys.exit(1)
+
+print(f"verify-brand: OK ({checks} checks passed, {checked_sources} source files, {xml_count} XML files)")

@@ -1,0 +1,28 @@
+Eargasm adalah pemutar musik modern dan open-source untuk Android yang mendukung YouTube Music dan musik yang tersimpan di perangkat Anda.
+
+Dirancang dan dikembangkan oleh Sudipto.
+
+<b>Fitur:</b>
+<ul>
+<li>Pemutaran bebas iklan dengan dukungan pemutaran di latar belakang</li>
+<li>Putar file musik lokal yang tersimpan di perangkat Anda</li>
+<li>Akses playlist, lagu yang disukai, dan langganan YouTube Anda</li>
+<li>Hubungkan akun YouTube Music Anda</li>
+<li>Startup cepat dan performa ringan</li>
+<li>Pengalaman mendengarkan yang privat dan tanpa gangguan</li>
+<li>Seimbangkan kenyaringan antar lagu secara otomatis dengan normalisasi EBU R128</li>
+<li>Atur tempo, pitch, dan kecepatan pemutaran</li>
+<li>Crossfade halus antar lagu</li>
+<li>Gunakan equalizer sistem dan audio spasial perangkat Anda</li>
+<li>Lihat lirik sinkron secara langsung saat mendengarkan</li>
+<li>Terjemahkan dan romanisasi lirik</li>
+<li>Kenali lagu yang sedang diputar di sekitar Anda</li>
+<li>Lacak statistik mendengarkan Anda</li>
+<li>Scrobble musik ke Last.fm</li>
+<li>Sinkronkan riwayat mendengarkan dengan ListenBrainz</li>
+<li>Tampilkan lagu yang sedang diputar melalui Discord Rich Presence</li>
+<li>Tambahkan kontrol dan informasi musik ke layar utama dengan widget</li>
+<li>Nikmati antarmuka Material 3 dengan warna dinamis dari sampul album</li>
+<li>Tata letak responsif untuk ponsel, tablet, dan berbagai ukuran layar</li>
+<li>Sesuaikan perilaku pemutaran, antarmuka, gestur, animasi, dan tata letak</li>
+</ul>

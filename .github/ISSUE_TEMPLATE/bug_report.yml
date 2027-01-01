@@ -1,0 +1,103 @@
+name: Bug Report
+description: Report a reproducible Eargasm bug
+labels: [BUG]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Eargasm! Please fill in the details below so the issue can be reproduced.
+
+  - type: checkboxes
+    id: pre-submission-checklist
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I searched existing issues to make sure this bug was not already reported.
+          required: true
+        - label: This report describes one specific bug, not multiple unrelated problems.
+          required: true
+        - label: I did not include personal or secret information (tokens, cookies, emails, logs with private data).
+          required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: Eargasm version
+      description: Found in Settings -> About, or from the APK/build artifact name.
+      placeholder: "Example: 16.1.0 debug build, commit abc1234"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: build-variant
+    attributes:
+      label: Build variant
+      options:
+        - GMS debug build
+        - GMS release build
+        - FOSS debug build
+        - FOSS release build
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: input
+    id: android-device
+    attributes:
+      label: Device and Android version
+      placeholder: "Example: Pixel 7, Android 16"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected area
+      options:
+        - Playback / now playing
+        - Queue / radio / cache
+        - Library / playlists / local media
+        - Search / browse / YouTube data
+        - Lyrics / translation / romanization
+        - Downloads
+        - Settings / preferences
+        - UI / visuals / theme
+        - Widgets / notification / shortcuts
+        - Integrations / Discord / Last.fm / ListenBrainz / Together
+        - Login / account / proxy
+        - Crash / startup / installation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction-steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Eargasm.
+        2. Go to ...
+        3. Tap ...
+        4. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior-comparison
+    attributes:
+      label: Expected vs actual behavior
+      placeholder: |
+        Expected:
+
+        Actual:
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screen recording
+      description: Optional. Remove any tokens, cookies, emails, or other private data before posting.
+      render: text
+    validations:
+      required: false

@@ -1,0 +1,28 @@
+# Eargasm (public app repo) - secrets and build output must never be committed
+
+# secrets / signing
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+.env
+.env*
+local.properties
+
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

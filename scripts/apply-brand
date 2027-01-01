@@ -1,0 +1,352 @@
+#!/usr/bin/env python3
+"""Idempotent Eargasm brand codemod (P1 full rename from ArchiveTune).
+
+Run from anywhere with:
+
+    python scripts/apply-brand
+
+What it does:
+  * Moves Kotlin/Java package trees from moe/rukamori/archivetune (and the
+    shazamkit moe/koiverse tree) to com/eargasm/music.
+  * Renames the Room schema directory to com.eargasm.music.db.InternalDatabase.
+  * Renames files/resources that carry the old brand.
+  * Rewrites package/JNI identifiers and user-facing brand text.
+  * Wires Eargasm's live backend URLs and GitHub repo links.
+  * Keeps GPL-3.0 copyright/license headers untouched.
+  * Keeps K1 module wire constants and backup-format compatibility constants
+    untouched (see PROTECTED_TOKENS below).
+  * Safe to re-run after every upstream merge.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+OLD_PKG_DOT = "moe.rukamori.archivetune"
+NEW_PKG_DOT = "com.eargasm.music"
+OLD_PKG_PATH = ("moe", "rukamori", "archivetune")
+NEW_PKG_PATH = ("com", "eargasm", "music")
+OLD_SHAZAM_PATH = ("moe", "koiverse", "rukamori", "shazamkit")
+OLD_JNI = "moe_rukamori_archivetune"
+NEW_JNI = "com_eargasm_music"
+
+SERVER = "https://eargasmbackend-data-api-ten.vercel.app"
+TOGETHER = "https://eargasm-backend.sudiptoday2000.workers.dev"
+GITHUB = "https://github.com/SUDIPTO-X1X/Eargasm"
+GITHUB_OWNER = "https://github.com/SUDIPTO-X1X"
+GITHUB_RAW_MAIN = "https://raw.githubusercontent.com/SUDIPTO-X1X/Eargasm/main/"
+
+# Processed code/build/resource files (docs are updated separately).
+PROCESS_SUFFIXES = {
+    ".kt",
+    ".kts",
+    ".java",
+    ".xml",
+    ".pro",
+    ".cpp",
+    ".h",
+    ".map",
+}
+PROCESS_FILENAMES = {"CMakeLists.txt"}
+PROCESS_ROOT_FILES = {
+    "DataServer.txt",
+    "ArchiveTuneKoiverseServer.txt",
+    "EargasmTogetherServer.txt",
+}
+SKIP_DIRS = {".git", ".gradle", "build", ".idea", ".NO_AI"}
+
+# Compatibility / GPL / K1 strings that must survive every scan. Order matters:
+# longer prefixes before shorter ones (placeholders stop further matches).
+PROTECTED_TOKENS = [
+    "ArchiveTune (2026)",  # upstream GPL header title
+    "Based on ArchiveTune by Rukamori (GPL-3.0). Modified and rebranded as Eargasm.",
+    "Original ArchiveTune contributors",  # About screen credit label
+    "X-ArchiveTune-Attestation",
+    "ARCHIVETUNE-MODULE-ATTESTATION-V1",
+    "ARCHIVETUNE-MODULE-REQUEST-V1",
+    "archivetune.module.attestation.",
+    "archivetune.module.runtime",
+    '"archivetune.module"',
+    "archivetune://module-session",
+    'android:scheme="archivetune" android:host="module-session"',
+    "ArchiveTuneBackup",  # backup XML tag, kept so ArchiveTune backups import
+    "ArchiveTune.backup",  # backup file name, kept for the same reason
+]
+
+# URL → URL rewrites (before generic brand text replacement). Longest first.
+URL_REWRITES = [
+    (
+        "https://raw.githubusercontent.com/rukamori/ArchiveTune/refs/heads/dev/"
+        "ArchiveTuneKoiverseServer.txt",
+        f"{SERVER}/together-endpoint.txt",
+    ),
+    (
+        "https://raw.githubusercontent.com/koiverse/ArchiveTuneNewsRepository/main/metadata.json",
+        f"{SERVER}/news/metadata.json",
+    ),
+    (
+        "https://raw.githubusercontent.com/koiverse/ArchiveTuneNewsRepository/main/content/",
+        f"{SERVER}/news/content/",
+    ),
+    (
+        "https://raw.githubusercontent.com/rukamori/ArchiveTune/main/",
+        GITHUB_RAW_MAIN,
+    ),
+    (
+        "https://api.github.com/repos/rukamori/ArchiveTune",
+        "https://api.github.com/repos/SUDIPTO-X1X/Eargasm",
+    ),
+    (
+        "https://github.com/rukamori/ArchiveTune/graphs/contributors",
+        f"{GITHUB}/graphs/contributors",
+    ),
+    ("https://github.com/rukamori/ArchiveTune", GITHUB),
+    ("https://archivetune.miuka.moe/privacy", f"{SERVER}/privacy/"),
+    ("https://archivetune.miuka.moe/support", f"{SERVER}/support/"),
+    ("https://archivetune.miuka.moe", SERVER),
+    ("https://t.me/ArchiveTuneGC", f"{GITHUB}/releases"),
+    ("https://github.com/rukamori", GITHUB_OWNER),
+    ("https://miuka.moe/donate", GITHUB),
+    ("https://miuka.moe", SERVER),
+    ("https://discord.gg/archivetune-1498315636714115224", f"{GITHUB}/releases"),
+    ("https://discord.gg/archivetune", GITHUB),
+    ("archive-tune-admin-remote.vercel.app", SERVER),
+]
+
+# Generic text rewrites. Applied after URL_REWRITES.
+TEXT_REWRITES = [
+    (OLD_PKG_DOT, NEW_PKG_DOT),
+    ("/".join(OLD_PKG_PATH), "/".join(NEW_PKG_PATH)),
+    (OLD_JNI, NEW_JNI),
+    ("ArchiveTune", "Eargasm"),
+    ("ARCHIVETUNE", "EARGASM"),
+    ("archiveTune", "eargasm"),
+    ("archivetune", "eargasm"),
+]
+
+# Files whose quoted "archivetune" literal is a K1 wire value or a third-party
+# compatibility key and must not be renamed.
+QUOTED_KEEP_FILES = {
+    "ModulePackageReader.kt",
+    "ModuleSignedSession.kt",
+    "LastFM.kt",
+}
+
+
+def log(message: str) -> None:
+    print(message)
+
+
+def is_skipped(path: Path) -> bool:
+    return any(part in SKIP_DIRS for part in path.parts)
+
+
+def move_tree(src: Path, dst: Path) -> bool:
+    """Merge-move directory tree src into dst. Returns True if anything moved."""
+    if not src.exists() or src.resolve() == dst.resolve():
+        return False
+    changed = False
+    dst.mkdir(parents=True, exist_ok=True)
+    for child in list(src.iterdir()):
+        target = dst / child.name
+        if child.is_dir():
+            changed |= move_tree(child, target)
+        else:
+            if target.exists():
+                target.unlink()
+            shutil.move(str(child), str(target))
+            changed = True
+    try:
+        src.rmdir()
+    except OSError:
+        pass
+    return changed
+
+
+def prune_empty_parents(start: Path, stop: Path) -> None:
+    current = start
+    while current != stop and current.exists():
+        try:
+            current.rmdir()
+        except OSError:
+            break
+        current = current.parent
+
+
+def move_package_trees() -> bool:
+    changed = False
+    # Snapshot first: we mutate the tree while walking.
+    candidates = []
+    for dirpath, dirnames, _ in os.walk(ROOT):
+        path = Path(dirpath)
+        if is_skipped(path):
+            dirnames[:] = []
+            continue
+        parts = path.parts
+        if tuple(parts[-3:]) == OLD_PKG_PATH:
+            base = path.parents[2]  # .../kotlin or .../src
+            candidates.append((path, base / Path(*NEW_PKG_PATH)))
+        elif tuple(parts[-4:]) == OLD_SHAZAM_PATH:
+            base = path.parents[3]  # .../src/main/kotlin
+            candidates.append((path, base / Path(*NEW_PKG_PATH) / "shazamkit"))
+    for src, dst in candidates:
+        base = src.parents[2] if tuple(src.parts[-3:]) == OLD_PKG_PATH else src.parents[3]
+        if move_tree(src, dst):
+            changed = True
+            log(f"[move] {src.relative_to(ROOT)} -> {dst.relative_to(ROOT)}")
+        # Clean up now-empty legacy parents (moe, rukamori, koiverse).
+        prune_empty_parents(src.parent, base)
+        if tuple(src.parts[-3:]) == OLD_PKG_PATH:
+            prune_empty_parents(src.parent.parent, base)
+            prune_empty_parents(src.parent.parent.parent, base)
+    # Room schema directory.
+    schema_old = ROOT / "app" / "schemas" / "moe.rukamori.archivetune.db.InternalDatabase"
+    schema_new = ROOT / "app" / "schemas" / "com.eargasm.music.db.InternalDatabase"
+    if schema_old.exists():
+        if move_tree(schema_old, schema_new):
+            changed = True
+        log(f"[move] {schema_old.relative_to(ROOT)} -> {schema_new.relative_to(ROOT)}")
+    return changed
+
+
+def rename_files() -> bool:
+    changed = False
+    # Iterate deepest first so parent renames do not invalidate paths.
+    paths = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        path = Path(dirpath)
+        if is_skipped(path):
+            dirnames[:] = []
+            continue
+        for name in filenames:
+            paths.append(path / name)
+    for path in sorted(paths, key=lambda p: len(p.parts), reverse=True):
+        name = path.name
+        if "ArchiveTune" not in name and "archivetune" not in name:
+            continue
+        new_name = name
+        if name == "ArchiveTuneKoiverseServer.txt":
+            new_name = "EargasmTogetherServer.txt"
+        else:
+            new_name = new_name.replace("ArchiveTune", "Eargasm").replace(
+                "archivetune", "eargasm"
+            )
+        target = path.with_name(new_name)
+        if target.exists() and target != path:
+            # e.g. both old and new translations exist: keep the new one.
+            path.unlink()
+        else:
+            path.rename(target)
+        changed = True
+        log(f"[rename] {path.relative_to(ROOT)} -> {target.relative_to(ROOT)}")
+    return changed
+
+
+def iter_process_files():
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        path = Path(dirpath)
+        if is_skipped(path):
+            dirnames[:] = []
+            continue
+        rel_dir = path.relative_to(ROOT)
+        if rel_dir.parts and rel_dir.parts[0] in {".github", "fastlane", "assets", "docs"}:
+            dirnames[:] = []
+            continue
+        for name in filenames:
+            file_path = path / name
+            rel = file_path.relative_to(ROOT)
+            if rel.parts[0] in {"scripts"}:
+                continue
+            if file_path.suffix in PROCESS_SUFFIXES or name in PROCESS_FILENAMES:
+                yield file_path
+            elif len(rel.parts) == 1 and name in PROCESS_ROOT_FILES:
+                yield file_path
+
+
+def apply_protected(text: str) -> tuple[str, dict[str, str]]:
+    placeholders: dict[str, str] = {}
+    for index, token in enumerate(PROTECTED_TOKENS):
+        if token in text:
+            key = f"\x00EARGSM_KEEP_{index}\x00"
+            placeholders[key] = token
+            text = text.replace(token, key)
+    return text, placeholders
+
+
+def restore_protected(text: str, placeholders: dict[str, str]) -> str:
+    for key, token in placeholders.items():
+        text = text.replace(key, token)
+    return text
+
+
+def transform_text(path: Path, text: str) -> str:
+    # Protect compatibility/K1/header tokens.
+    text, placeholders = apply_protected(text)
+
+    # File-scoped quoted K1/compat values.
+    if path.name in QUOTED_KEEP_FILES and '"archivetune"' in text:
+        key = "\x00EARGSM_KEEP_QUOTED\x00"
+        placeholders[key] = '"archivetune"'
+        text = text.replace('"archivetune"', key)
+
+    for old, new in URL_REWRITES:
+        text = text.replace(old, new)
+
+    for old, new in TEXT_REWRITES:
+        text = text.replace(old, new)
+
+    return restore_protected(text, placeholders)
+
+
+def rewrite_contents() -> bool:
+    changed = False
+    for path in iter_process_files():
+        try:
+            # surrogateescape keeps upstream legacy/non-UTF-8 bytes byte-identical
+            # while still allowing ASCII brand/URL edits (e.g. values-es/strings.xml).
+            with path.open("r", encoding="utf-8", errors="surrogateescape", newline="") as handle:
+                original = handle.read()
+        except OSError as error:
+            log(f"[skip] unreadable: {path.relative_to(ROOT)} ({error})")
+            continue
+        updated = transform_text(path, original)
+        if updated != original:
+            with path.open("w", encoding="utf-8", errors="surrogateescape", newline="") as handle:
+                handle.write(updated)
+            changed = True
+            log(f"[edit] {path.relative_to(ROOT)}")
+    return changed
+
+
+def write_server_urls() -> bool:
+    changed = False
+    targets = {
+        ROOT / "DataServer.txt": SERVER + "\n",
+        ROOT / "EargasmTogetherServer.txt": TOGETHER + "\n",
+    }
+    for path, content in targets.items():
+        current = path.read_text(encoding="utf-8", errors="surrogateescape") if path.exists() else None
+        if current != content:
+            path.write_text(content, encoding="utf-8", newline="")
+            changed = True
+            log(f"[url] {path.relative_to(ROOT)}")
+    return changed
+
+
+def main() -> int:
+    changed = False
+    changed |= move_package_trees()
+    changed |= rename_files()
+    changed |= rewrite_contents()
+    changed |= write_server_urls()
+    print("Eargasm brand codemod:", "changes applied" if changed else "already up to date")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
