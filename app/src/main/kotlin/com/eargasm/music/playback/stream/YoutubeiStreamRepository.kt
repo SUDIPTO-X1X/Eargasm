@@ -144,7 +144,7 @@ class YoutubeiStreamRepository
                     ) {
                         throw YTPlayerUtils.BotDetectionPlaybackException(
                             videoId = request.mediaId,
-                            clients = setOf(if (authState.hasLoginCookie) "WEB_CREATOR" else "MWEB"),
+                            clients = if (authState.hasLoginCookie) AUTHENTICATED_STREAM_CLIENTS else ANONYMOUS_STREAM_CLIENTS,
                             cause = failure,
                         )
                     }
@@ -155,7 +155,7 @@ class YoutubeiStreamRepository
                             if (!authState.hasLoginCookie) {
                                 throw YTPlayerUtils.BadStreamPlayerResponseException(
                                     videoId = request.mediaId,
-                                    failedClients = setOf("MWEB"),
+                                    failedClients = ANONYMOUS_STREAM_CLIENTS,
                                     cause = failure,
                                 )
                             }
@@ -269,7 +269,7 @@ class YoutubeiStreamRepository
                 if (failure.kind != YoutubeiFailureKind.PO_TOKEN) throw failure
                 throw YTPlayerUtils.BotDetectionPlaybackException(
                     videoId = mediaId,
-                    clients = setOf(if (authState.hasLoginCookie) "WEB_CREATOR" else "MWEB"),
+                    clients = if (authState.hasLoginCookie) AUTHENTICATED_STREAM_CLIENTS else ANONYMOUS_STREAM_CLIENTS,
                     cause = failure,
                 )
             }
@@ -372,7 +372,7 @@ class YoutubeiStreamRepository
             const val STREAM_PROBE_TIMEOUT_SECONDS = 10L
             const val MAX_TOKEN_GENERATOR_ATTEMPTS = 3
             val AUTHENTICATED_STREAM_CLIENTS = setOf("WEB_CREATOR")
-            val ANONYMOUS_STREAM_CLIENTS = setOf("MWEB", "VISIONOS")
+            val ANONYMOUS_STREAM_CLIENTS = setOf("ANDROID_VR", "IOS", "VISIONOS", "MWEB")
             val CONTENT_CONFIRMATION_REASONS =
                 listOf(
                     "confirm your age",

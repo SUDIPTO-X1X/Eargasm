@@ -26,3 +26,8 @@ captures/
 *.iml
 .DS_Store
 Thumbs.db
+
+# JS runtime build dependencies (morideobfuscator/javascript)
+node_modules/
+scripts/__pycache__/
+__pycache__/
