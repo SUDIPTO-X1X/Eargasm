@@ -143,9 +143,9 @@ class TogetherOnlineHost(
 
     private fun alternateWebSocketSchemeOrNull(url: String): String? {
         val trimmed = url.trim()
+        // Never downgrade a secure wss:// endpoint to cleartext ws://.
         return when {
             trimmed.startsWith("ws://") -> "wss://${trimmed.removePrefix("ws://")}"
-            trimmed.startsWith("wss://") -> "ws://${trimmed.removePrefix("wss://")}"
             else -> null
         }
     }
