@@ -38,8 +38,8 @@ val apiBearerToken = System.getenv("API_BEARER_TOKEN")?.trim()
     ?: localProperties.getProperty("API_BEARER_TOKEN")?.trim()
     ?: ""
 
-// Eargasm has no Discord application yet. Set DISCORD_APPLICATION_ID in
-// local.properties or the environment to enable Discord RPC/OAuth.
+// Set DISCORD_APPLICATION_ID in local.properties or the environment to
+// enable Discord RPC/OAuth. The app uses PKCE, so no Discord client secret is embedded.
 val discordApplicationId =
     (
         localProperties.getProperty("DISCORD_APPLICATION_ID")
