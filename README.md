@@ -64,6 +64,11 @@ sdk.dir=/path/to/Android/Sdk
 API_BEARER_TOKEN=...
 # Leave blank to disable Discord RPC/OAuth until an Eargasm Discord application exists
 DISCORD_APPLICATION_ID=
+# Discord setup for that application:
+# - OAuth2 -> Redirects: discord-<DISCORD_APPLICATION_ID>:/authorize/callback
+# - OAuth2 -> Public Client: enabled (PKCE, no client secret)
+# - Discord Social SDK -> Getting Started: enable the Social SDK for the app
+#   (required for the sdk.social_layer_presence scope).
 # Optional, when you have your own keys
 LASTFM_API_KEY=
 LASTFM_SECRET=

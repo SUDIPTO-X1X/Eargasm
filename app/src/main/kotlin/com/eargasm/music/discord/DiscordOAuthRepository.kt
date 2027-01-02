@@ -85,10 +85,11 @@ object DiscordOAuthRepository {
         val state = randomUrlSafeString(byteCount = 32)
         val verifier = randomUrlSafeString(byteCount = 64)
         val challenge = sha256Base64Url(verifier)
+        // Match Discord's documented default presence scopes exactly.
+        // sdk.social_layer_presence already includes identify.
         val scopes =
             listOf(
                 "openid",
-                "identify",
                 "sdk.social_layer_presence",
             ).joinToString(separator = " ")
 
